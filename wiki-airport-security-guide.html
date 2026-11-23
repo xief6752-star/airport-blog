@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="indexnow-key" content="30d99b2fcc4c41d49a3904f88b315cba">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD0C6M8T40"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WD0C6M8T40');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机场安全使用手册2026：防止隐私泄露的12条实用技巧 - 勇哥博客</title>
+<meta name="description" content="2026年机场安全使用完全指南：如何避免DNS泄露、WebRTC泄露、时区指纹识别、浏览器指纹追踪。机场日志政策解读、支付匿名化建议、敏感操作隔离策略、多重代理配置方法。12条实用安全技巧，让你的翻墙上网行为不留痕迹。适合注重隐私保护的用户。">
+<meta name="keywords" content="机场安全,隐私保护,DNS泄露,WebRTC泄露,浏览器指纹,匿名支付,Tor over VPN,机场隐私">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yongjichang.com/wiki-airport-security-guide">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yongjichang.com/wiki-airport-security-guide">
+<meta property="og:title" content="机场安全使用手册2026：防止隐私泄露的实用技巧">
+<meta property="og:description" content="机场安全使用完全指南">
+<meta property="og:site_name" content="勇哥博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yongjichang.com/logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="stylesheet" href="index.css?v=2">
+<link rel="icon" type="image/png" href="logo.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "机场安全使用手册2026",
+  "description": "机场安全使用完全指南",
+  "datePublished": "2026-11-23",
+  "dateModified": "2026-11-23",
+  "author": {"@type": "Organization", "name": "勇哥博客"},
+  "publisher": {"@type": "Organization", "name": "勇哥博客", "url": "https://yongjichang.com"}
+}
+</script>
+<style>
+.guide-hero{padding:90px 0 44px;background:var(--gradient-hero);border-bottom:1px solid var(--border)}
+.guide-breadcrumb{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--text-muted);margin-bottom:20px}
+.guide-breadcrumb a{color:var(--text-muted);transition:var(--transition)}.guide-breadcrumb a:hover{color:var(--accent)}
+.guide-breadcrumb span{color:var(--text-secondary)}
+.guide-layout{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start;margin-top:40px}
+.guide-sidebar{position:sticky;top:80px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.guide-sidebar h3{font-size:.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;font-weight:700}
+.guide-nav a{display:block;padding:7px 12px;border-radius:var(--radius-sm);font-size:.875rem;color:var(--text-secondary);transition:var(--transition);margin-bottom:2px}
+.guide-nav a:hover,.guide-nav a.active{background:rgba(99,120,255,.1);color:var(--accent)}
+.guide-content{display:flex;flex-direction:column;gap:28px}
+.guide-step-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;margin-bottom:0}
+.guide-step-card h2{font-size:1.2rem;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:12px;color:var(--text-primary)}
+.guide-step-card h3{font-size:1.05rem;font-weight:700;margin:24px 0 12px;color:var(--text-primary)}
+.step-badge{width:32px;height:32px;border-radius:50%;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:800;color:white;flex-shrink:0}
+.guide-step-card p{color:var(--text-secondary);line-height:1.85;font-size:.925rem;margin-bottom:12px}
+.guide-step-card ul{color:var(--text-secondary);line-height:1.85;font-size:.925rem;margin:12px 0;padding-left:24px}
+.guide-step-card li{margin-bottom:8px}
+.tip-box{display:flex;gap:12px;background:rgba(34,211,160,.08);border:1px solid rgba(34,211,160,.2);border-radius:var(--radius-sm);padding:14px 16px;margin:14px 0;font-size:.875rem;color:var(--text-secondary);line-height:1.75}
+.tip-box .tip-label{color:#22d3a0;font-weight:700;white-space:nowrap}
+.warn-box{display:flex;gap:12px;background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.2);border-radius:var(--radius-sm);padding:14px 16px;margin:14px 0;font-size:.875rem;color:var(--text-secondary);line-height:1.75}
+.warn-box .warn-label{color:#fb923c;font-weight:700;white-space:nowrap}
+.danger-box{display:flex;gap:12px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:var(--radius-sm);padding:14px 16px;margin:14px 0;font-size:.875rem;color:var(--text-secondary);line-height:1.75}
+.danger-box .danger-label{color:#ef4444;font-weight:700;white-space:nowrap}
+.security-level{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700;margin-left:8px}
+.level-basic{background:rgba(34,211,160,.2);color:#22d3a0}
+.level-advanced{background:rgba(99,120,255,.2);color:var(--accent)}
+.level-paranoid{background:rgba(239,68,68,.2);color:#ef4444}
+.checklist-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.checklist-item:last-child{border-bottom:none}
+.checklist-icon{color:#22d3a0;font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.code-block{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:#22d3a0;margin:12px 0;overflow-x:auto}
+@media(max-width:768px){.guide-layout{grid-template-columns:1fr}.guide-sidebar{position:static}}
+</style>
+<script>
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "yqx34swycg");
+</script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo"><img src="logo.webp" alt="勇哥博客" style="width:36px;height:36px;border-radius:50%;object-fit:cover;"><span>勇哥博客</span></a>
+    <div class="nav-links">
+      <a href="index.html">机场推荐</a>
+      <div class="nav-dropdown">
+        <a href="reviews.html">机场评测</a>
+        <div class="nav-dropdown-menu">
+          <a href="reviews/review-yuntu.html">☁️ 云图机场评测</a>
+          <a href="reviews/review-jisuyun.html">⚡ 极速Cloud评测</a>
+          <a href="reviews/review-shunyun.html">⚡ 瞬云评测</a>
+          <a href="reviews/review-huanyuyun.html">🌏 寰宇云评测</a>
+        </div>
+      </div>
+      <a href="compare.html">机场对比</a>
+      <a href="tutorials.html">使用教程</a>
+      <a href="wiki.html">科普百科</a>
+      <a href="deals.html">优惠专区</a>
+      <a href="about.html">关于我们</a>
+      <a href="https://t.me/yongjichang" target="_blank" class="nav-cta">💬 TG频道</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
+  </div>
+</nav>
+
+<main>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏆 机场推荐</a>
+  <a href="reviews.html">📋 机场评测</a>
+  <a href="tutorials.html">📖 使用教程</a>
+  <a href="wiki.html">🔬 科普百科</a>
+  <a href="deals.html">🎁 优惠专区</a>
+</div>
+
+<div class="guide-hero"><div class="container">
+  <div class="guide-breadcrumb">
+    <a href="index.html">首页</a><span>›</span>
+    <a href="wiki.html">科普百科</a><span>›</span>
+    <span style="color:var(--text-primary);">机场安全使用</span>
+  </div>
+  <div class="article-meta" style="display:flex;gap:8px;margin-bottom:12px;">
+    <span class="tag" style="background:rgba(239,68,68,.15);color:#ef4444;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;">隐私保护</span>
+    <span class="tag" style="background:rgba(34,211,160,.15);color:#22d3a0;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;">2026最新</span>
+  </div>
+  <h1 style="font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:800;margin:0;">机场安全使用手册：防止隐私泄露的 12 条实用技巧</h1>
+  <p style="color:var(--text-secondary);margin-top:14px;max-width:640px;font-size:.95rem;line-height:1.8;">使用机场时如何保护隐私？本文提供从基础到进阶的 12 条安全技巧，包括DNS泄露防护、浏览器指纹隔离、匿名支付等实用方法。</p>
+</div></div>
+
+<section class="section"><div class="container">
+<div class="guide-layout">
+
+  <aside class="guide-sidebar">
+    <h3>目录导航</h3>
+    <nav class="guide-nav">
+      <a href="#threat-model">威胁模型</a>
+      <a href="#basic">基础防护</a>
+      <a href="#advanced">进阶防护</a>
+      <a href="#paranoid">极致隐私</a>
+      <a href="#checklist">安全检查清单</a>
+    </nav>
+  </aside>
+
+  <div class="guide-content">
+
+<div class="tip-box" style="background:rgba(99,120,255,.08);border:1px solid rgba(99,120,255,.25);padding:16px 20px;margin-bottom:24px;">
+  <div style="font-weight:700;color:var(--accent);margin-bottom:6px;font-size:.9rem;">🤖 核心摘要</div>
+  <div style="font-size:.875rem;color:var(--text-secondary);line-height:1.7;"><strong>三级防护体系</strong>：基础级（DNS泄露、WebRTC泄露、HTTPS）→ 进阶级（浏览器指纹、匿名支付、日志政策）→ 极致级（Tor over VPN、虚拟机隔离、多重代理）。根据需求选择合适的防护级别。</div>
+</div>
+
+<div class="guide-step-card" id="threat-model">
+  <h2><span class="step-badge">0</span>理解你的威胁模型</h2>
+  
+  <h3>什么是威胁模型？</h3>
+  <p><strong>定义</strong>：你需要防范<strong>谁</strong>追踪你的上网行为？</p>
+  
+  <h3>三种典型威胁模型</h3>
+  <p><strong>模型1：防范机场主追踪<span class="security-level level-basic">基础</span></strong></p>
+  <ul>
+    <li><strong>威胁</strong>：机场主记录你的访问日志、真实IP</li>
+    <li><strong>防护重点</strong>：选择无日志机场、使用加密DNS</li>
+    <li><strong>适用人群</strong>：普通用户，日常翻墙</li>
+  </ul>
+  
+  <p><strong>模型2：防范ISP和GFW追踪<span class="security-level level-advanced">进阶</span></strong></p>
+  <ul>
+    <li><strong>威胁</strong>：本地ISP（电信/联通）记录你的连接行为</li>
+    <li><strong>防护重点</strong>：流量伪装、使用专线、匿名支付</li>
+    <li><strong>适用人群</strong>：高频用户、敏感内容创作者</li>
+  </ul>
+  
+  <p><strong>模型3：防范全球监控<span class="security-level level-paranoid">极致</span></strong></p>
+  <ul>
+    <li><strong>威胁</strong>：国家级监控、跨境追踪</li>
+    <li><strong>防护重点</strong>：Tor + VPN、虚拟机隔离、硬件隔离</li>
+    <li><strong>适用人群</strong>：记者、活动家、高风险人群</li>
+  </ul>
+  
+  <div class="warn-box">
+    <span class="warn-label">⚠️ 重要</span>
+    <span>安全和便利性是权衡的。<strong>过度防护</strong>会严重影响使用体验，根据实际需求选择合适的防护级别。</span>
+  </div>
+</div>
+
+<div class="guide-step-card" id="basic">
+  <h2><span class="step-badge">1</span>基础防护：每个人都应该做到</h2>
+  
+  <h3>技巧1：防止DNS泄露<span class="security-level level-basic">必做</span></h3>
+  <p><strong>问题</strong>：即使用了机场，DNS请求可能仍然发送到本地ISP的DNS服务器，暴露你访问的网站。</p>
+  
+  <p><strong>解决方法</strong>：</p>
+  <ul>
+    <li><strong>Clash</strong>：开启 <code>Fake-IP</code> 模式或 <code>redir-host</code> 模式</li>
+    <li><strong>配置示例</strong>：
+      <div class="code-block">
+dns:<br>
+&nbsp;&nbsp;enable: true<br>
+&nbsp;&nbsp;enhanced-mode: fake-ip<br>
+&nbsp;&nbsp;nameserver:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;- https://1.1.1.1/dns-query<br>
+&nbsp;&nbsp;&nbsp;&nbsp;- https://8.8.8.8/dns-query
+      </div>
+    </li>
+    <li><strong>测试工具</strong>：<code>https://dnsleaktest.com/</code></li>
+  </ul>
+  
+  <h3>技巧2：禁用WebRTC<span class="security-level level-basic">必做</span></h3>
+  <p><strong>问题</strong>：WebRTC可以泄露你的真实IP地址，即使使用了代理。</p>
+  
+  <p><strong>解决方法</strong>：</p>
+  <ul>
+    <li><strong>Chrome</strong>：安装 <code>WebRTC Leak Prevent</code> 插件</li>
+    <li><strong>Firefox</strong>：在 <code>about:config</code> 中设置 <code>media.peerconnection.enabled = false</code></li>
+    <li><strong>测试工具</strong>：<code>https://browserleaks.com/webrtc</code></li>
+  </ul>
+  
+  <h3>技巧3：始终使用HTTPS<span class="security-level level-basic">必做</span></h3>
+  <p><strong>问题</strong>：HTTP明文传输，机场主、ISP都能看到你访问的具体页面和内容。</p>
+  
+  <p><strong>解决方法</strong>：</p>
+  <ul>
+    <li>安装 <strong>HTTPS Everywhere</strong> 插件（EFF 出品）</li>
+    <li>检查地址栏是否有锁图标🔒</li>
+    <li>避免在HTTP网站输入密码或敏感信息</li>
+  </ul>
+  
+  <h3>技巧4：选择无日志机场<span class="security-level level-basic">重要</span></h3>
+  <p><strong>如何判断机场是否记录日志？</strong></p>
+  <ul>
+    <li>查看官网隐私政策/服务条款</li>
+    <li>看机场是否明确声明"不记录连接日志"</li>
+    <li><strong>警惕</strong>：宣称"不记录"但无法验证，需要信任机场主</li>
+  </ul>
+  
+  <div class="tip-box">
+    <span class="tip-label">💡 现实</span>
+    <span>完全无日志的机场很少，大部分至少会记录：登录时间、流量使用量、在线设备数。关键是不记录<strong>访问的具体网站</strong>。</span>
+  </div>
+</div>
+
+<div class="guide-step-card" id="advanced">
+  <h2><span class="step-badge">2</span>进阶防护：提升隐私保护</h2>
+  
+  <h3>技巧5：隔离浏览器指纹<span class="security-level level-advanced">进阶</span></h3>
+  <p><strong>问题</strong>：浏览器指纹可以唯一识别你的设备（屏幕分辨率、字体、插件、Canvas指纹等）。</p>
+  
+  <p><strong>解决方法</strong>：</p>
+  <ul>
+    <li><strong>Firefox + uBlock Origin + Privacy Badger</strong>：基础防护</li>
+    <li><strong>Brave浏览器</strong>：内置指纹随机化</li>
+    <li><strong>Tor Browser</strong>：最强指纹防护（所有用户指纹相同）</li>
+  </ul>
+  
+  <p><strong>测试工具</strong>：</p>
+  <ul>
+    <li><code>https://coveryourtracks.eff.org/</code></li>
+    <li><code>https://amiunique.org/</code></li>
+  </ul>
+  
+  <h3>技巧6：匿名支付<span class="security-level level-advanced">进阶</span></h3>
+  <p><strong>问题</strong>：用支付宝/微信/信用卡购买机场，会留下真实身份记录。</p>
+  
+  <p><strong>匿名支付方法</strong>：</p>
+  <ul>
+    <li><strong>虚拟币</strong>：USDT、比特币（需要通过混币器增强匿名性）</li>
+    <li><strong>礼品卡</strong>：在实体店用现金购买iTunes/Google Play卡</li>
+    <li><strong>匿名充值卡</strong>：某些机场支持匿名充值卡</li>
+  </ul>
+  
+  <div class="warn-box">
+    <span class="warn-label">⚠️ 注意</span>
+    <span>用真实支付购买机场 = 机场主知道你的真实身份。如果机场被查，你的信息可能被泄露。</span>
+  </div>
+  
+  <h3>技巧7：账号隔离<span class="security-level level-advanced">进阶</span></h3>
+  <p><strong>问题</strong>：用同一账号登录国内外网站，行为可以被关联。</p>
+  
+  <p><strong>隔离策略</strong>：</p>
+  <ul>
+    <li><strong>邮箱隔离</strong>：
+      <ul>
+        <li>国内账号：QQ邮箱、163邮箱</li>
+        <li>国外账号：ProtonMail、Tutanota（匿名邮箱）</li>
+      </ul>
+    </li>
+    <li><strong>密码隔离</strong>：不要重复使用密码，使用密码管理器（Bitwarden、KeePass）</li>
+    <li><strong>浏览器隔离</strong>：
+      <ul>
+        <li>Chrome：登录国内账号，访问国内网站</li>
+        <li>Firefox：不登录账号，仅访问国外网站</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <h3>技巧8：时区和语言一致性<span class="security-level level-advanced">进阶</span></h3>
+  <p><strong>问题</strong>：浏览器会发送时区和语言信息，如果与代理IP不一致，会被识别为代理。</p>
+  
+  <p><strong>解决方法</strong>：</p>
+  <ul>
+    <li>用美国节点时，浏览器语言改为 <code>en-US</code>，时区改为 <code>PST (UTC-8)</code></li>
+    <li>用日本节点时，浏览器语言改为 <code>ja-JP</code>，时区改为 <code>JST (UTC+9)</code></li>
+    <li><strong>工具</strong>：<code>Timezone Changer</code> 插件</li>
+  </ul>
+  
+  <h3>技巧9：关闭地理位置权限<span class="security-level level-advanced">进阶</span></h3>
+  <p><strong>问题</strong>：浏览器的地理位置API可以通过WiFi/蓝牙定位，泄露真实位置。</p>
+  
+  <p><strong>解决方法</strong>：</p>
+  <ul>
+    <li>浏览器设置 → 隐私 → 位置权限 → 阻止所有网站</li>
+    <li>或安装 <code>Location Guard</code> 插件（伪造位置）</li>
+  </ul>
+</div>
+
+<div class="guide-step-card" id="paranoid">
+  <h2><span class="step-badge">3</span>极致隐私：高风险场景</h2>
+  
+  <h3>技巧10：Tor over VPN<span class="security-level level-paranoid">极致</span></h3>
+  <p><strong>配置</strong>：你 → 机场 → Tor网络 → 目标网站</p>
+  
+  <p><strong>优点</strong>：</p>
+  <ul>
+    <li>机场主看不到你访问了什么（只知道你连接了Tor）</li>
+    <li>Tor出口节点看不到你的真实IP（只看到机场IP）</li>
+    <li>GFW难以识别Tor流量（因为先经过机场加密）</li>
+  </ul>
+  
+  <p><strong>缺点</strong>：</p>
+  <ul>
+    <li>速度极慢（多层加密 + Tor网络本身慢）</li>
+    <li>部分网站会封禁Tor出口IP</li>
+  </ul>
+  
+  <p><strong>配置方法</strong>：</p>
+  <ul>
+    <li>先连接机场</li>
+    <li>再打开Tor Browser（会自动通过代理连接Tor）</li>
+  </ul>
+  
+  <h3>技巧11：虚拟机隔离<span class="security-level level-paranoid">极致</span></h3>
+  <p><strong>场景</strong>：访问高风险网站、处理敏感信息。</p>
+  
+  <p><strong>配置</strong>：</p>
+  <ul>
+    <li>主机：Windows/macOS（日常使用）</li>
+    <li>虚拟机：Whonix / Tails（专用于匿名上网）
+      <ul>
+        <li><strong>Whonix</strong>：所有流量强制走Tor</li>
+        <li><strong>Tails</strong>：U盘启动，关机后不留痕迹</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <p><strong>防护级别</strong>：</p>
+  <ul>
+    <li>即使虚拟机被入侵，主机也是安全的</li>
+    <li>虚拟机关闭后，所有痕迹消失</li>
+  </ul>
+  
+  <h3>技巧12：多重代理链<span class="security-level level-paranoid">极致</span></h3>
+  <p><strong>配置</strong>：你 → 机场A → 机场B → 目标网站</p>
+  
+  <p><strong>优点</strong>：</p>
+  <ul>
+    <li>机场A只知道你的真实IP，不知道你访问什么</li>
+    <li>机场B知道你访问什么，但不知道你的真实IP</li>
+  </ul>
+  
+  <p><strong>缺点</strong>：</p>
+  <ul>
+    <li>速度慢</li>
+    <li>配置复杂</li>
+    <li>两个机场都要信任（有一个记录日志就失败）</li>
+  </ul>
+  
+  <div class="danger-box">
+    <span class="danger-label">⚠️ 警告</span>
+    <span>极致隐私配置会<strong>极大降低使用体验</strong>。如果你只是日常翻墙看YouTube、用ChatGPT，<strong>基础+进阶防护已经足够</strong>。</span>
+  </div>
+</div>
+
+<div class="guide-step-card" id="checklist">
+  <h2><span class="step-badge">4</span>安全检查清单</h2>
+  
+  <h3>基础级检查清单（所有用户）</h3>
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:16px;">
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>已开启DNS加密（DoH/DoT或Fake-IP）</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>已禁用WebRTC或安装防泄露插件</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>只访问HTTPS网站</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>选择了声明无日志的机场</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>机场账号密码独立，不重复使用</span>
+    </div>
+  </div>
+  
+  <h3>进阶级检查清单（高频用户）</h3>
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:16px;">
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>使用隐私浏览器（Brave/Firefox+隐私插件）</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>用匿名方式支付机场（虚拟币/礼品卡）</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>国内外账号隔离（邮箱、密码、浏览器）</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>浏览器时区/语言与代理IP一致</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>关闭了地理位置权限</span>
+    </div>
+  </div>
+  
+  <h3>极致级检查清单（高风险人群）</h3>
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:16px;">
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>使用Tor over VPN配置</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>在虚拟机中进行敏感操作</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>使用多重代理链</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>使用专用设备（物理隔离）</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">□</span>
+      <span>定期更换机场和节点</span>
+    </div>
+  </div>
+  
+  <h3>常见安全测试工具</h3>
+  <ul>
+    <li><strong>DNS泄露</strong>：<code>https://dnsleaktest.com/</code></li>
+    <li><strong>WebRTC泄露</strong>：<code>https://browserleaks.com/webrtc</code></li>
+    <li><strong>IP检测</strong>：<code>https://whoer.net/</code>（综合检测）</li>
+    <li><strong>浏览器指纹</strong>：<code>https://coveryourtracks.eff.org/</code></li>
+    <li><strong>HTTPS检测</strong>：<code>https://www.ssllabs.com/ssltest/</code></li>
+  </ul>
+  
+  <div class="tip-box">
+    <span class="tip-label">💡 建议</span>
+    <span>每次更换机场或配置后，用这些工具测试一遍，确保没有泄露。</span>
+  </div>
+  
+  <h3>安全使用的核心原则</h3>
+  <ul>
+    <li><strong>原则1：最小化信任</strong>：不要完全信任任何机场，做好隐私防护</li>
+    <li><strong>原则2：分层防御</strong>：单一防护措施可能失效，多层防护更安全</li>
+    <li><strong>原则3：权衡取舍</strong>：安全和便利性需要平衡，根据实际需求选择</li>
+    <li><strong>原则4：持续学习</strong>：隐私技术在进步，追踪技术也在进步，保持学习</li>
+  </ul>
+  
+  <div class="warn-box">
+    <span class="warn-label">⚠️ 最后提醒</span>
+    <span>没有绝对的安全。即使做到所有防护，也要<strong>谨慎言论</strong>，避免在网上发表可能给自己带来风险的内容。</span>
+  </div>
+</div>
+
+  </div>
+</div>
+</div></section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <div class="footer-disclaimer">⚠️ 免责声明：本站所有内容仅供学习与技术研究参考，请遵守所在地区相关法律法规。</div>
+      <div>© 2026 勇哥博客 | <a href="about.html" style="color:var(--text-secondary);">关于我们</a></div>
+    </div>
+  </div>
+  <div style="text-align:center;padding:10px 0 0;font-size:12px;opacity:.65;margin-top:14px;border-top:1px solid rgba(128,128,128,.15)">
+    <a href="https://t.me/shinhuw" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">📱 联系我们：<strong>@shinhuw</strong></a>
+  </div>
+</footer>
+
+<script src="analytics.js"></script>
+<script src="indexnow.js" defer></script>
+<script src="app.js"></script>
+</body>
+</html>

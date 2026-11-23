@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="indexnow-key" content="30d99b2fcc4c41d49a3904f88b315cba">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD0C6M8T40"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WD0C6M8T40');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shadowsocks发展史：从开源项目到机场时代的演变 - 勇哥博客</title>
+<meta name="description" content="Shadowsocks 从 2012 年诞生到 2026 年的完整发展史：clowwindy 的初心、GFW 的技术对抗、协议的演进分支、机场商业化进程。了解 SS、SSR、SS-libev、Shadowsocks-rust 的区别，以及为什么现在推荐 Trojan 和 VLESS。适合想深入了解翻墙技术历史的用户。">
+<meta name="keywords" content="Shadowsocks历史,clowwindy,SS和SSR区别,翻墙技术发展,代理协议演进,机场发展史">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yongjichang.com/wiki-shadowsocks-history">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yongjichang.com/wiki-shadowsocks-history">
+<meta property="og:title" content="Shadowsocks发展史：从开源项目到机场时代的演变 - 勇哥博客">
+<meta property="og:description" content="Shadowsocks 从 2012 年诞生到 2026 年的完整发展史：协议演进、技术对抗、商业化进程全记录。">
+<meta property="og:site_name" content="勇哥博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yongjichang.com/logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shadowsocks发展史：从开源项目到机场时代的演变">
+<meta name="twitter:description" content="Shadowsocks 从 2012 年诞生到 2026 年的完整发展史。">
+<meta name="twitter:image" content="https://yongjichang.com/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="stylesheet" href="index.css?v=2">
+<link rel="icon" type="image/png" href="logo.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Shadowsocks发展史：从开源项目到机场时代的演变",
+  "description": "Shadowsocks 技术发展完整历史",
+  "datePublished": "2026-11-23",
+  "dateModified": "2026-11-23",
+  "author": {"@type": "Organization", "name": "勇哥博客"},
+  "publisher": {"@type": "Organization", "name": "勇哥博客", "url": "https://yongjichang.com"}
+}
+</script>
+<style>
+.guide-hero{padding:90px 0 44px;background:var(--gradient-hero);border-bottom:1px solid var(--border)}
+.guide-breadcrumb{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--text-muted);margin-bottom:20px}
+.guide-breadcrumb a{color:var(--text-muted);transition:var(--transition)}.guide-breadcrumb a:hover{color:var(--accent)}
+.guide-breadcrumb span{color:var(--text-secondary)}
+.guide-layout{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start;margin-top:40px}
+.guide-sidebar{position:sticky;top:80px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.guide-sidebar h3{font-size:.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;font-weight:700}
+.guide-nav a{display:block;padding:7px 12px;border-radius:var(--radius-sm);font-size:.875rem;color:var(--text-secondary);transition:var(--transition);margin-bottom:2px}
+.guide-nav a:hover,.guide-nav a.active{background:rgba(99,120,255,.1);color:var(--accent)}
+.guide-content{display:flex;flex-direction:column;gap:28px}
+.guide-step-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;margin-bottom:0}
+.guide-step-card h2{font-size:1.2rem;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:12px;color:var(--text-primary)}
+.guide-step-card h3{font-size:1.05rem;font-weight:700;margin:24px 0 12px;color:var(--text-primary)}
+.step-badge{width:32px;height:32px;border-radius:50%;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:800;color:white;flex-shrink:0}
+.guide-step-card p{color:var(--text-secondary);line-height:1.85;font-size:.925rem;margin-bottom:12px}
+.guide-step-card ul{color:var(--text-secondary);line-height:1.85;font-size:.925rem;margin:12px 0;padding-left:24px}
+.guide-step-card li{margin-bottom:8px}
+.tip-box{display:flex;gap:12px;background:rgba(34,211,160,.08);border:1px solid rgba(34,211,160,.2);border-radius:var(--radius-sm);padding:14px 16px;margin:14px 0;font-size:.875rem;color:var(--text-secondary)}
+.tip-box .tip-label{color:#22d3a0;font-weight:700;white-space:nowrap}
+.warn-box{display:flex;gap:12px;background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.2);border-radius:var(--radius-sm);padding:14px 16px;margin:14px 0;font-size:.875rem;color:var(--text-secondary)}
+.warn-box .warn-label{color:#fb923c;font-weight:700;white-space:nowrap}
+.danger-box{display:flex;gap:12px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:var(--radius-sm);padding:14px 16px;margin:14px 0;font-size:.875rem;color:var(--text-secondary)}
+.danger-box .danger-label{color:#ef4444;font-weight:700;white-space:nowrap}
+.timeline-item{border-left:2px solid var(--border);padding-left:20px;margin-bottom:24px;position:relative}
+.timeline-item::before{content:'';width:10px;height:10px;background:var(--accent);border-radius:50%;position:absolute;left:-6px;top:4px}
+.timeline-year{font-size:.85rem;color:var(--accent);font-weight:700;margin-bottom:4px}
+.timeline-title{font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:6px}
+.timeline-desc{font-size:.875rem;color:var(--text-secondary);line-height:1.75}
+.comparison-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.875rem}
+.comparison-table th{background:rgba(99,120,255,.1);color:var(--text-primary);padding:10px 14px;text-align:left;font-weight:700;border-bottom:1px solid var(--border)}
+.comparison-table td{padding:10px 14px;color:var(--text-secondary);border-bottom:1px solid rgba(255,255,255,.04)}
+.highlight-box{background:rgba(99,120,255,.08);border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:14px 18px;margin:14px 0;font-size:.875rem;color:var(--text-secondary)}
+@media(max-width:768px){.guide-layout{grid-template-columns:1fr}.guide-sidebar{position:static}}
+</style>
+<!-- Clarity tracking code -->
+<script>
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "yqx34swycg");
+</script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo"><img src="logo.webp" alt="勇哥博客" style="width:36px;height:36px;border-radius:50%;object-fit:cover;"><span>勇哥博客</span></a>
+    <div class="nav-links">
+      <a href="index.html">机场推荐</a>
+      <div class="nav-dropdown">
+        <a href="reviews.html">机场评测</a>
+        <div class="nav-dropdown-menu">
+          <a href="reviews/review-yuntu.html">☁️ 云图机场评测</a>
+          <a href="reviews/review-jisuyun.html">⚡ 极速Cloud评测</a>
+          <a href="reviews/review-shunyun.html">⚡ 瞬云评测</a>
+          <a href="reviews/review-huanyuyun.html">🌏 寰宇云评测</a>
+        </div>
+      </div>
+      <a href="compare.html">机场对比</a>
+      <a href="tutorials.html">使用教程</a>
+      <a href="wiki.html">科普百科</a>
+      <a href="deals.html">优惠专区</a>
+      <a href="about.html">关于我们</a>
+      <a href="https://t.me/yongjichang" target="_blank" class="nav-cta">💬 TG频道</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
+  </div>
+</nav>
+
+<main>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏆 机场推荐</a>
+  <a href="reviews.html">📋 机场评测</a>
+  <a href="tutorials.html">📖 使用教程</a>
+  <a href="wiki.html">🔬 科普百科</a>
+  <a href="deals.html">🎁 优惠专区</a>
+</div>
+
+<div class="guide-hero"><div class="container">
+  <div class="guide-breadcrumb">
+    <a href="index.html">首页</a><span>›</span>
+    <a href="wiki.html">科普百科</a><span>›</span>
+    <span style="color:var(--text-primary);">Shadowsocks发展史</span>
+  </div>
+  <div class="article-meta" style="display:flex;gap:8px;margin-bottom:12px;">
+    <span class="tag" style="background:rgba(99,120,255,.15);color:var(--accent);padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;">科普百科</span>
+    <span class="tag" style="background:rgba(34,211,160,.15);color:#22d3a0;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;">技术历史</span>
+  </div>
+  <h1 style="font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:800;margin:0;">Shadowsocks 发展史：从开源项目到机场时代</h1>
+  <p style="color:var(--text-secondary);margin-top:14px;max-width:640px;font-size:.95rem;line-height:1.8;">从 2012 年 clowwindy 的初心到 2026 年的机场商业化，Shadowsocks 如何从一个开源项目演变成整个翻墙生态的基石？本文梳理 14 年技术对抗史。</p>
+</div></div>
+
+<section class="section"><div class="container">
+<div class="guide-layout">
+
+  <aside class="guide-sidebar">
+    <h3>目录导航</h3>
+    <nav class="guide-nav">
+      <a href="#origin">起源故事</a>
+      <a href="#timeline">发展时间线</a>
+      <a href="#branches">协议分支演进</a>
+      <a href="#commercial">商业化进程</a>
+      <a href="#2026">2026 年现状</a>
+      <a href="#future">未来展望</a>
+    </nav>
+  </aside>
+
+  <div class="guide-content">
+
+<div class="tip-box" style="background:rgba(99,120,255,.08);border:1px solid rgba(99,120,255,.25);border-radius:var(--radius-sm);padding:16px 20px;margin-bottom:24px;">
+  <div style="font-weight:700;color:var(--accent);margin-bottom:6px;font-size:.9rem;">🤖 核心摘要</div>
+  <div style="font-size:.875rem;color:var(--text-secondary);line-height:1.7;">Shadowsocks 从 2012 年诞生至今经历三个阶段：开源工具期（2012-2015）、协议分化期（2015-2019）、商业化成熟期（2019-2026）。如今 SS/SSR 已不是主流，Trojan、VLESS、Hysteria 成为新选择。</div>
+</div>
+
+<div class="guide-step-card" id="origin">
+  <h2><span class="step-badge">1</span>起源故事：clowwindy 的初心</h2>
+  
+  <h3>2012年4月：项目诞生</h3>
+  <p><strong>创始人</strong>：clowwindy（真名：李启明）</p>
+  <p><strong>初衷</strong>：当时 VPN 和 SSH 隧道容易被 GFW 识别，clowwindy 希望创建一个轻量、难以检测的代理工具。</p>
+  
+  <div class="highlight-box">
+    <strong>设计理念</strong>：Shadowsocks 的核心思想是"看起来像随机数据"——通过加密让流量特征不明显，不像 VPN 那样有明显的握手特征。
+  </div>
+  
+  <p><strong>技术特点</strong>：</p>
+  <ul>
+    <li><strong>SOCKS5 代理</strong>：应用层代理，比 VPN 更灵活</li>
+    <li><strong>对称加密</strong>：早期支持 AES、ChaCha20 等算法</li>
+    <li><strong>分离设计</strong>：客户端和服务端分离，易于部署</li>
+    <li><strong>开源协议</strong>：GPL-3.0 许可，任何人可以修改和分发</li>
+  </ul>
+  
+  <div class="tip-box">
+    <span class="tip-label">💡 冷知识</span>
+    <span>Shadowsocks 名字来源于科幻小说《Ender's Shadow》，意为"影子"，暗示"不被发现"。</span>
+  </div>
+</div>
+
+<div class="guide-step-card" id="timeline">
+  <h2><span class="step-badge">2</span>发展时间线</h2>
+  
+  <div class="timeline-item">
+    <div class="timeline-year">2012年4月</div>
+    <div class="timeline-title">Shadowsocks 1.0 发布</div>
+    <div class="timeline-desc">clowwindy 在 V2EX 发布第一版，使用 Python 编写。</div>
+  </div>
+  
+  <div class="timeline-item">
+    <div class="timeline-year">2013-2014年</div>
+    <div class="timeline-title">生态扩展期</div>
+    <div class="timeline-desc">出现多种语言实现：shadowsocks-libev（C）、shadowsocks-go、ShadowsocksX（macOS）、Shadowsocks-Android。</div>
+  </div>
+  
+  <div class="timeline-item">
+    <div class="timeline-year">2015年8月</div>
+    <div class="timeline-title">clowwindy 被约谈</div>
+    <div class="timeline-desc">作者发布 "Something happened" issue，删除所有代码仓库，停止维护。这是 Shadowsocks 历史的分水岭。</div>
+  </div>
+  
+  <div class="danger-box">
+    <span class="danger-label">⚠️ 转折点</span>
+    <span>clowwindy 被约谈后，原始项目停更，但社区 fork 版本继续发展，这催生了 ShadowsocksR（SSR）等分支。</span>
+  </div>
+  
+  <div class="timeline-item">
+    <div class="timeline-year">2015年9月</div>
+    <div class="timeline-title">ShadowsocksR（SSR）诞生</div>
+    <div class="timeline-desc">breakwa11 创建 SSR，增加混淆插件（obfs）和协议插件，对抗主动探测。</div>
+  </div>
+  
+  <div class="timeline-item">
+    <div class="timeline-year">2017-2018年</div>
+    <div class="timeline-title">协议军备竞赛</div>
+    <div class="timeline-desc">GFW 升级检测能力，SSR 也能被识别。V2Ray、Trojan 等新协议崛起。</div>
+  </div>
+  
+  <div class="timeline-item">
+    <div class="timeline-year">2019-2021年</div>
+    <div class="timeline-title">机场商业化成熟</div>
+    <div class="timeline-desc">机场服务商大规模出现，Clash、QuantumultX 等客户端普及，"机场"成为主流翻墙方式。</div>
+  </div>
+  
+  <div class="timeline-item">
+    <div class="timeline-year">2022-2024年</div>
+    <div class="timeline-title">协议多元化</div>
+    <div class="timeline-desc">Trojan、VLESS、Hysteria、Tuic 等新协议成为主流，SS/SSR 占比下降。</div>
+  </div>
+  
+  <div class="timeline-item">
+    <div class="timeline-year">2026年</div>
+    <div class="timeline-title">现状</div>
+    <div class="timeline-desc">SS/SSR 仍在使用但不再是首选，主流机场转向 Reality、Hysteria2 等更抗封锁的协议。</div>
+  </div>
+</div>
+
+<div class="guide-step-card" id="branches">
+  <h2><span class="step-badge">3</span>协议分支演进</h2>
+  
+  <h3>主要分支对比</h3>
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>分支</th>
+        <th>开发者</th>
+        <th>核心特点</th>
+        <th>当前状态</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Shadowsocks（原版）</strong></td>
+        <td>clowwindy</td>
+        <td>最简洁，纯加密代理</td>
+        <td>❌ 2015年停更</td>
+      </tr>
+      <tr>
+        <td><strong>ShadowsocksR（SSR）</strong></td>
+        <td>breakwa11</td>
+        <td>增加混淆和协议插件</td>
+        <td>⚠️ 2017年停更，仍被使用</td>
+      </tr>
+      <tr>
+        <td><strong>shadowsocks-libev</strong></td>
+        <td>社区维护</td>
+        <td>C语言实现，性能最高</td>
+        <td>✅ 活跃维护中</td>
+      </tr>
+      <tr>
+        <td><strong>shadowsocks-rust</strong></td>
+        <td>社区维护</td>
+        <td>Rust 实现，安全性高</td>
+        <td>✅ 活跃维护中</td>
+      </tr>
+      <tr>
+        <td><strong>Clash</strong></td>
+        <td>Dreamacro（已停更）</td>
+        <td>支持多协议的客户端</td>
+        <td>⚠️ 2023年删库，社区 fork 继续</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <h3>为什么 SSR 曾经流行？</h3>
+  <ul>
+    <li><strong>混淆功能</strong>：通过 http_simple、tls1.2_ticket_auth 等混淆，伪装成正常 HTTP/TLS 流量</li>
+    <li><strong>协议插件</strong>：auth_aes128_md5、auth_chain_a 等协议插件增加随机性</li>
+    <li><strong>对抗主动探测</strong>：SSR 能识别并拒绝 GFW 的主动探测请求</li>
+  </ul>
+  
+  <div class="warn-box">
+    <span class="warn-label">⚠️ 重要</span>
+    <span>SSR 在 2017 年后就没有更新，现在已经能被 GFW 准确识别。很多新手仍在用 SSR，实际上抗封锁能力已经很弱。</span>
+  </div>
+</div>
+
+<div class="guide-step-card" id="commercial">
+  <h2><span class="step-badge">4</span>商业化进程：从工具到服务</h2>
+  
+  <h3>阶段一：自建服务器时代（2012-2017）</h3>
+  <p>早期用户需要：</p>
+  <ul>
+    <li>租 VPS（Vultr、DigitalOcean、搬瓦工等）</li>
+    <li>自己配置 Shadowsocks 服务端</li>
+    <li>掌握基本 Linux 命令行知识</li>
+  </ul>
+  <p><strong>门槛</strong>：技术小白难以上手。</p>
+  
+  <h3>阶段二："一键脚本"时代（2017-2019）</h3>
+  <p>出现大量一键安装脚本：</p>
+  <ul>
+    <li>秋水逸冰的 SS/SSR 一键脚本</li>
+    <li>V2Ray 一键脚本</li>
+    <li>魔改 BBR 加速脚本</li>
+  </ul>
+  <p><strong>降低门槛</strong>：小白也能复制粘贴命令自建。</p>
+  
+  <h3>阶段三："机场"商业化时代（2019-至今）</h3>
+  <p><strong>机场模式</strong>：服务商提供订阅链接，用户无需自建服务器。</p>
+  
+  <p><strong>商业化特征</strong>：</p>
+  <ul>
+    <li><strong>订阅制</strong>：月付/季付/年付套餐</li>
+    <li><strong>多节点</strong>：香港/日本/美国等多地区节点池</li>
+    <li><strong>专线优化</strong>：IPLC/IEPL 专线避免 GFW</li>
+    <li><strong>客户端适配</strong>：Clash、QuantumultX、Shadowrocket 等易用客户端</li>
+    <li><strong>用户分级</strong>：入门/标准/高级套餐，倍率计费</li>
+  </ul>
+  
+  <div class="highlight-box">
+    <strong>机场生态链</strong>：<br>
+    上游：IDC/云服务商（提供服务器） → 中游：机场主（搭建节点和面板） → 下游：用户（购买订阅）
+  </div>
+  
+  <h3>主流机场面板演进</h3>
+  <ul>
+    <li><strong>SS-Panel</strong>：最早的机场面板，基于 PHP</li>
+    <li><strong>V2board</strong>：现代化界面，支持多协议</li>
+    <li><strong>Xboard</strong>：性能优化版本</li>
+  </ul>
+</div>
+
+<div class="guide-step-card" id="2026">
+  <h2><span class="step-badge">5</span>2026年现状：协议格局已变</h2>
+  
+  <h3>当前协议市场份额（估算）</h3>
+  <ul>
+    <li><strong>Trojan/Trojan-Go</strong>：35%</li>
+    <li><strong>VLESS（Reality）</strong>：25%</li>
+    <li><strong>Hysteria/Hysteria2</strong>：20%</li>
+    <li><strong>Shadowsocks（2022）</strong>：15%</li>
+    <li><strong>SSR</strong>：5%（主要是老用户和低价机场）</li>
+  </ul>
+  
+  <h3>为什么 SS/SSR 份额下降？</h3>
+  <ul>
+    <li><strong>特征明显</strong>：GFW 已经能识别 SS/SSR 的流量特征</li>
+    <li><strong>主动探测</strong>：GFW 会主动连接可疑端口探测协议</li>
+    <li><strong>IP 封锁</strong>：发现 SS/SSR 节点后直接封 IP</li>
+    <li><strong>无 TLS 伪装</strong>：裸 SS 流量容易被识别</li>
+  </ul>
+  
+  <h3>新协议的优势</h3>
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>协议</th>
+        <th>核心优势</th>
+        <th>推荐场景</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Trojan</strong></td>
+        <td>伪装成 HTTPS，难以识别</td>
+        <td>日常使用，稳定性好</td>
+      </tr>
+      <tr>
+        <td><strong>VLESS+Reality</strong></td>
+        <td>无需域名和证书，抗封锁最强</td>
+        <td>敏感时期，高隐私需求</td>
+      </tr>
+      <tr>
+        <td><strong>Hysteria2</strong></td>
+        <td>基于 QUIC，低延迟高速</td>
+        <td>游戏、视频会议</td>
+      </tr>
+      <tr>
+        <td><strong>SS-2022</strong></td>
+        <td>SS 新版，修复安全问题</td>
+        <td>自建用户，兼容性需求</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div class="warn-box">
+    <span class="warn-label">⚠️ 建议</span>
+    <span>2026 年选机场，优先看支持 Trojan、Reality、Hysteria 的机场，纯 SS/SSR 机场不建议选。</span>
+  </div>
+</div>
+
+<div class="guide-step-card" id="future">
+  <h2><span class="step-badge">6</span>未来展望</h2>
+  
+  <h3>技术趋势</h3>
+  <ul>
+    <li><strong>协议标准化</strong>：Shadowsocks-2022 是社区重新标准化的尝试</li>
+    <li><strong>QUIC 协议</strong>：Hysteria、Tuic 等基于 QUIC 的协议将成为主流</li>
+    <li><strong>TLS-in-TLS</strong>：Reality、Naive 等真 TLS 伪装方案</li>
+    <li><strong>AI 对抗</strong>：未来 GFW 可能使用 AI 识别流量，需要更智能的对抗手段</li>
+  </ul>
+  
+  <h3>行业趋势</h3>
+  <ul>
+    <li><strong>专线化</strong>：IPLC/IEPL 专线占比继续提升</li>
+    <li><strong>原生IP需求</strong>：流媒体解锁推动原生IP市场</li>
+    <li><strong>监管加强</strong>：机场跑路风险增加，大机场更稳定</li>
+    <li><strong>价格内卷</strong>：1元/月套餐出现，行业利润下降</li>
+  </ul>
+  
+  <div class="highlight-box">
+    <strong>Shadowsocks 的历史地位</strong>：<br>
+    尽管 SS/SSR 已经不是主流，但 Shadowsocks 作为第一个大规模普及的翻墙工具，奠定了整个"机场"生态的基础。它的设计理念（SOCKS5 代理、订阅链接、分离架构）仍在影响着后续协议的设计。
+  </div>
+  
+  <h3>致敬 clowwindy</h3>
+  <p>2015年 clowwindy 被迫删库，但他开源的代码已经改变了数千万人的互联网体验。Shadowsocks 的精神——<strong>开放、自由、去中心化</strong>——将继续在后续协议中传承。</p>
+  
+  <div class="tip-box">
+    <span class="tip-label">💡 推荐阅读</span>
+    <span>想了解 2026 年最新协议对比？阅读 <a href="airport-protocol-comparison-2026.html" style="color:var(--accent);text-decoration:underline;">机场协议完全对比（2026版）</a></span>
+  </div>
+</div>
+
+  </div>
+</div>
+</div></section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <div class="footer-disclaimer">⚠️ 免责声明：本站所有内容仅供学习与技术研究参考，请遵守所在地区相关法律法规。</div>
+      <div>© 2026 勇哥博客 | <a href="about.html" style="color:var(--text-secondary);">关于我们</a></div>
+    </div>
+  </div>
+  <div style="text-align:center;padding:10px 0 0;font-size:12px;opacity:.65;margin-top:14px;border-top:1px solid rgba(128,128,128,.15)">
+    <a href="https://t.me/shinhuw" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">📱 联系我们：<strong>@shinhuw</strong></a>
+  </div>
+</footer>
+
+<script src="analytics.js"></script>
+<script src="indexnow.js" defer></script>
+<script src="app.js"></script>
+</body>
+</html>

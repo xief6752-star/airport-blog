@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="indexnow-key" content="30d99b2fcc4c41d49a3904f88b315cba">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD0C6M8T40"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WD0C6M8T40');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>流媒体解锁完全指南2026：Netflix/Disney+/ChatGPT原生IP技术原理 - 勇哥博客</title>
+<meta name="description" content="2026年流媒体解锁技术完全指南：Netflix、Disney+、HBO Max、ChatGPT 等平台的检测机制深度解析，原生IP与广播IP的区别，DNS污染、WebRTC泄露的检测原理。为什么有些机场能解锁、有些不能？如何测试节点是否为原生IP？住宅IP与数据中心IP的差异。适合深度用户和机场主。">
+<meta name="keywords" content="流媒体解锁,Netflix解锁,原生IP,住宅IP,ChatGPT解锁,Disney+解锁,IP检测,流媒体检测机制">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yongjichang.com/wiki-streaming-unlock-guide">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yongjichang.com/wiki-streaming-unlock-guide">
+<meta property="og:title" content="流媒体解锁完全指南2026：原生IP技术原理深度解析">
+<meta property="og:description" content="Netflix、Disney+、ChatGPT解锁技术原理完全指南">
+<meta property="og:site_name" content="勇哥博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yongjichang.com/logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="stylesheet" href="index.css?v=2">
+<link rel="icon" type="image/png" href="logo.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "流媒体解锁完全指南2026：原生IP技术原理",
+  "description": "流媒体解锁技术深度解析",
+  "datePublished": "2026-11-23",
+  "dateModified": "2026-11-23",
+  "author": {"@type": "Organization", "name": "勇哥博客"},
+  "publisher": {"@type": "Organization", "name": "勇哥博客", "url": "https://yongjichang.com"}
+}
+</script>
+<style>
+.guide-hero{padding:90px 0 44px;background:var(--gradient-hero);border-bottom:1px solid var(--border)}
+.guide-breadcrumb{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--text-muted);margin-bottom:20px}
+.guide-breadcrumb a{color:var(--text-muted);transition:var(--transition)}.guide-breadcrumb a:hover{color:var(--accent)}
+.guide-breadcrumb span{color:var(--text-secondary)}
+.guide-layout{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start;margin-top:40px}
+.guide-sidebar{position:sticky;top:80px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.guide-sidebar h3{font-size:.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;font-weight:700}
+.guide-nav a{display:block;padding:7px 12px;border-radius:var(--radius-sm);font-size:.875rem;color:var(--text-secondary);transition:var(--transition);margin-bottom:2px}
+.guide-nav a:hover,.guide-nav a.active{background:rgba(99,120,255,.1);color:var(--accent)}
+.guide-content{display:flex;flex-direction:column;gap:28px}
+.guide-step-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;margin-bottom:0}
+.guide-step-card h2{font-size:1.2rem;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:12px;color:var(--text-primary)}
+.guide-step-card h3{font-size:1.05rem;font-weight:700;margin:24px 0 12px;color:var(--text-primary)}
+.step-badge{width:32px;height:32px;border-radius:50%;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:800;color:white;flex-shrink:0}
+.guide-step-card p{color:var(--text-secondary);line-height:1.85;font-size:.925rem;margin-bottom:12px}
+.guide-step-card ul{color:var(--text-secondary);line-height:1.85;font-size:.925rem;margin:12px 0;padding-left:24px}
+.guide-step-card li{margin-bottom:8px}
+.tip-box{display:flex;gap:12px;background:rgba(34,211,160,.08);border:1px solid rgba(34,211,160,.2);border-radius:var(--radius-sm);padding:14px 16px;margin:14px 0;font-size:.875rem;color:var(--text-secondary);line-height:1.75}
+.tip-box .tip-label{color:#22d3a0;font-weight:700;white-space:nowrap}
+.warn-box{display:flex;gap:12px;background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.2);border-radius:var(--radius-sm);padding:14px 16px;margin:14px 0;font-size:.875rem;color:var(--text-secondary);line-height:1.75}
+.warn-box .warn-label{color:#fb923c;font-weight:700;white-space:nowrap}
+.comparison-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.875rem}
+.comparison-table th{background:rgba(99,120,255,.1);color:var(--text-primary);padding:10px 14px;text-align:left;font-weight:700;border-bottom:1px solid var(--border)}
+.comparison-table td{padding:10px 14px;color:var(--text-secondary);border-bottom:1px solid rgba(255,255,255,.04)}
+.platform-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:12px 0}
+.platform-name{font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.detect-method{font-size:.85rem;color:var(--text-secondary);line-height:1.7}
+.code-block{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:#22d3a0;margin:12px 0;overflow-x:auto}
+@media(max-width:768px){.guide-layout{grid-template-columns:1fr}.guide-sidebar{position:static}}
+</style>
+<script>
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "yqx34swycg");
+</script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo"><img src="logo.webp" alt="勇哥博客" style="width:36px;height:36px;border-radius:50%;object-fit:cover;"><span>勇哥博客</span></a>
+    <div class="nav-links">
+      <a href="index.html">机场推荐</a>
+      <div class="nav-dropdown">
+        <a href="reviews.html">机场评测</a>
+        <div class="nav-dropdown-menu">
+          <a href="reviews/review-yuntu.html">☁️ 云图机场评测</a>
+          <a href="reviews/review-jisuyun.html">⚡ 极速Cloud评测</a>
+          <a href="reviews/review-shunyun.html">⚡ 瞬云评测</a>
+          <a href="reviews/review-huanyuyun.html">🌏 寰宇云评测</a>
+        </div>
+      </div>
+      <a href="compare.html">机场对比</a>
+      <a href="tutorials.html">使用教程</a>
+      <a href="wiki.html">科普百科</a>
+      <a href="deals.html">优惠专区</a>
+      <a href="about.html">关于我们</a>
+      <a href="https://t.me/yongjichang" target="_blank" class="nav-cta">💬 TG频道</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
+  </div>
+</nav>
+
+<main>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏆 机场推荐</a>
+  <a href="reviews.html">📋 机场评测</a>
+  <a href="tutorials.html">📖 使用教程</a>
+  <a href="wiki.html">🔬 科普百科</a>
+  <a href="deals.html">🎁 优惠专区</a>
+</div>
+
+<div class="guide-hero"><div class="container">
+  <div class="guide-breadcrumb">
+    <a href="index.html">首页</a><span>›</span>
+    <a href="wiki.html">科普百科</a><span>›</span>
+    <span style="color:var(--text-primary);">流媒体解锁指南</span>
+  </div>
+  <div class="article-meta" style="display:flex;gap:8px;margin-bottom:12px;">
+    <span class="tag" style="background:rgba(99,120,255,.15);color:var(--accent);padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;">技术深度</span>
+    <span class="tag" style="background:rgba(34,211,160,.15);color:#22d3a0;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;">2026最新</span>
+  </div>
+  <h1 style="font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:800;margin:0;">流媒体解锁完全指南：原生IP技术原理深度解析</h1>
+  <p style="color:var(--text-secondary);margin-top:14px;max-width:640px;font-size:.95rem;line-height:1.8;">Netflix、Disney+、ChatGPT 如何检测代理？原生IP与广播IP有什么区别？为什么住宅IP更容易解锁？本文深度解析流媒体检测机制。</p>
+</div></div>
+
+<section class="section"><div class="container">
+<div class="guide-layout">
+
+  <aside class="guide-sidebar">
+    <h3>目录导航</h3>
+    <nav class="guide-nav">
+      <a href="#basics">基础概念</a>
+      <a href="#detect">检测机制</a>
+      <a href="#platforms">各平台策略</a>
+      <a href="#native-ip">原生IP详解</a>
+      <a href="#test">解锁测试方法</a>
+      <a href="#choose">如何选择机场</a>
+    </nav>
+  </aside>
+
+  <div class="guide-content">
+
+<div class="tip-box" style="background:rgba(99,120,255,.08);border:1px solid rgba(99,120,255,.25);padding:16px 20px;margin-bottom:24px;">
+  <div style="font-weight:700;color:var(--accent);margin-bottom:6px;font-size:.9rem;">🤖 核心摘要</div>
+  <div style="font-size:.875rem;color:var(--text-secondary);line-height:1.7;"><strong>流媒体检测三板斧</strong>：1) IP地理位置与ASN归属检测；2) DNS解析结果验证；3) 代理特征识别（WebRTC泄露、时区不匹配）。<strong>解锁关键</strong>：原生IP > 住宅IP > 数据中心IP，机场需要专门优化解锁节点。</div>
+</div>
+
+<div class="guide-step-card" id="basics">
+  <h2><span class="step-badge">1</span>基础概念：什么是流媒体解锁</h2>
+  
+  <h3>为什么需要"解锁"？</h3>
+  <p><strong>版权分区</strong>：Netflix、Disney+ 等平台在不同国家/地区拥有不同的内容版权。例如：</p>
+  <ul>
+    <li><strong>美区 Netflix</strong>：约 5800 部电影+剧集</li>
+    <li><strong>日区 Netflix</strong>：约 6000 部（日本动漫多）</li>
+    <li><strong>港区 Netflix</strong>：约 4500 部</li>
+    <li><strong>国内</strong>：Netflix 未开通服务</li>
+  </ul>
+  
+  <p><strong>检测机制</strong>：流媒体平台通过检测你的 IP 地址判断你所在的地区，从而决定你能看到哪些内容。</p>
+  
+  <h3>常见需要解锁的场景</h3>
+  <ul>
+    <li><strong>Netflix</strong>：观看特定地区独占内容（如韩剧、美剧）</li>
+    <li><strong>Disney+</strong>：中国大陆无服务，需要代理到其他地区</li>
+    <li><strong>HBO Max</strong>：仅部分国家开放</li>
+    <li><strong>ChatGPT</strong>：中国大陆、香港等地被屏蔽</li>
+    <li><strong>TikTok</strong>：某些地区内容受限</li>
+    <li><strong>YouTube Premium</strong>：不同地区价格差异大（印度最便宜）</li>
+  </ul>
+  
+  <div class="warn-box">
+    <span class="warn-label">⚠️ 注意</span>
+    <span>使用代理观看流媒体可能违反平台服务条款，存在封号风险（实际很少封，但理论上有可能）。</span>
+  </div>
+</div>
+
+<div class="guide-step-card" id="detect">
+  <h2><span class="step-badge">2</span>流媒体检测机制深度解析</h2>
+  
+  <h3>检测方法1：IP 地理位置与 ASN 数据库</h3>
+  <p><strong>原理</strong>：流媒体平台维护一个庞大的 IP 数据库，包含每个 IP 的：</p>
+  <ul>
+    <li><strong>地理位置</strong>：国家、城市</li>
+    <li><strong>ASN（自治系统号）</strong>：IP 段归属的 ISP/IDC</li>
+    <li><strong>IP 类型</strong>：住宅/数据中心/托管</li>
+  </ul>
+  
+  <p><strong>检测逻辑</strong>：</p>
+  <div class="code-block">
+IF IP 属于已知代理服务商（如 DigitalOcean、AWS、Vultr）<br>
+&nbsp;&nbsp;→ 判定为代理，拒绝服务或限制内容<br>
+IF IP 地理位置与账户注册地不一致<br>
+&nbsp;&nbsp;→ 要求额外验证（如短信验证）
+  </div>
+  
+  <h3>检测方法2：DNS 解析结果验证</h3>
+  <p><strong>原理</strong>：Netflix 等平台会让你的设备解析特定域名，检查返回的 IP 是否与你声称的地区一致。</p>
+  
+  <p><strong>举例</strong>：</p>
+  <ul>
+    <li>你用美国节点访问 Netflix</li>
+    <li>Netflix 让你的设备解析 <code>example.nflxvideo.net</code></li>
+    <li>如果返回的是香港的 CDN IP → 判定为代理</li>
+  </ul>
+  
+  <div class="tip-box">
+    <span class="tip-label">💡 解决方法</span>
+    <span>使用 <strong>Fake-IP 模式</strong>或<strong>强制 DNS 劫持</strong>，让所有 DNS 请求都走代理。</span>
+  </div>
+  
+  <h3>检测方法3：WebRTC IP 泄露</h3>
+  <p><strong>原理</strong>：WebRTC 是浏览器的实时通信协议，可能泄露你的真实 IP。</p>
+  
+  <p><strong>检测流程</strong>：</p>
+  <div class="code-block">
+1. 网站调用 WebRTC API 获取你的本地 IP<br>
+2. 对比代理 IP 和 WebRTC 获取的 IP<br>
+3. 如果不一致 → 判定为使用代理
+  </div>
+  
+  <p><strong>防护方法</strong>：</p>
+  <ul>
+    <li>浏览器安装 WebRTC Leak Prevent 插件</li>
+    <li>在浏览器设置中禁用 WebRTC</li>
+    <li>使用支持 WebRTC 防护的客户端（如 Clash）</li>
+  </ul>
+  
+  <h3>检测方法4：时区与语言不匹配</h3>
+  <p><strong>原理</strong>：你的浏览器会发送时区、语言等信息，流媒体平台会检查这些信息是否与 IP 地理位置一致。</p>
+  
+  <p><strong>举例</strong>：</p>
+  <ul>
+    <li>你用美国节点访问，但浏览器语言是中文</li>
+    <li>你的时区是 GMT+8（北京时间），但 IP 显示在纽约</li>
+    <li>→ 可疑度增加，可能触发额外验证</li>
+  </ul>
+  
+  <h3>检测方法5：用户行为分析</h3>
+  <p><strong>高级检测</strong>：流媒体平台会分析你的行为模式：</p>
+  <ul>
+    <li><strong>IP 频繁切换</strong>：短时间内从美国→日本→香港</li>
+    <li><strong>登录设备异常</strong>：同一账号在全球多地同时登录</li>
+    <li><strong>观看习惯异常</strong>：只看特定地区独占内容</li>
+  </ul>
+  
+  <div class="warn-box">
+    <span class="warn-label">⚠️ 风险</span>
+    <span>频繁切换地区可能导致账号被标记，建议长期使用同一地区节点。</span>
+  </div>
+</div>
+
+<div class="guide-step-card" id="platforms">
+  <h2><span class="step-badge">3</span>各平台检测策略对比</h2>
+  
+  <div class="platform-card">
+    <div class="platform-name">🎬 Netflix</div>
+    <div class="detect-method">
+      <strong>检测严格度</strong>：⭐⭐⭐⭐⭐（非常严格）<br>
+      <strong>主要方法</strong>：IP 黑名单 + DNS 验证 + ASN 检测<br>
+      <strong>解锁难度</strong>：高，需要专门的原生 IP<br>
+      <strong>封号风险</strong>：低（几乎不封号，只是限制内容）
+    </div>
+  </div>
+  
+  <div class="platform-card">
+    <div class="platform-name">🏰 Disney+</div>
+    <div class="detect-method">
+      <strong>检测严格度</strong>：⭐⭐⭐⭐（严格）<br>
+      <strong>主要方法</strong>：IP 黑名单 + 地理位置验证<br>
+      <strong>解锁难度</strong>：中高，数据中心 IP 大部分被封<br>
+      <strong>封号风险</strong>：低
+    </div>
+  </div>
+  
+  <div class="platform-card">
+    <div class="platform-name">🤖 ChatGPT</div>
+    <div class="detect-method">
+      <strong>检测严格度</strong>：⭐⭐⭐⭐（严格）<br>
+      <strong>主要方法</strong>：IP 黑名单 + Cloudflare 人机验证<br>
+      <strong>解锁难度</strong>：中，住宅 IP 或干净的数据中心 IP 可用<br>
+      <strong>封号风险</strong>：中（频繁切换 IP 可能触发风控）
+    </div>
+  </div>
+  
+  <div class="platform-card">
+    <div class="platform-name">📺 HBO Max</div>
+    <div class="detect-method">
+      <strong>检测严格度</strong>：⭐⭐⭐（中等）<br>
+      <strong>主要方法</strong>：IP 地理位置检测<br>
+      <strong>解锁难度</strong>：中，大部分机场可解锁<br>
+      <strong>封号风险</strong>：低
+    </div>
+  </div>
+  
+  <div class="platform-card">
+    <div class="platform-name">🎵 TikTok</div>
+    <div class="detect-method">
+      <strong>检测严格度</strong>：⭐⭐（较宽松）<br>
+      <strong>主要方法</strong>：GPS 定位（移动端）+ IP 检测<br>
+      <strong>解锁难度</strong>：低，大部分代理可用<br>
+      <strong>封号风险</strong>：低
+    </div>
+  </div>
+  
+  <div class="platform-card">
+    <div class="platform-name">📺 YouTube</div>
+    <div class="detect-method">
+      <strong>检测严格度</strong>：⭐（非常宽松）<br>
+      <strong>主要方法</strong>：仅 IP 地理位置<br>
+      <strong>解锁难度</strong>：极低，几乎所有代理可用<br>
+      <strong>封号风险</strong>：极低
+    </div>
+  </div>
+</div>
+
+<div class="guide-step-card" id="native-ip">
+  <h2><span class="step-badge">4</span>原生IP详解：为什么它最重要</h2>
+  
+  <h3>什么是原生IP？</h3>
+  <p><strong>定义</strong>：IP 地址的注册地与实际物理位置一致的 IP。</p>
+  
+  <p><strong>举例</strong>：</p>
+  <ul>
+    <li><strong>原生 IP</strong>：一个香港的服务器，使用的是注册地为香港的 IP</li>
+    <li><strong>广播 IP</strong>：一个香港的服务器，使用的是注册地为美国的 IP（通过 BGP 广播）</li>
+  </ul>
+  
+  <h3>原生IP vs 广播IP</h3>
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>特性</th>
+        <th>原生IP</th>
+        <th>广播IP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>定义</strong></td>
+        <td>IP 注册地 = 物理位置</td>
+        <td>IP 注册地 ≠ 物理位置</td>
+      </tr>
+      <tr>
+        <td><strong>流媒体解锁</strong></td>
+        <td>✅ 几乎100%成功</td>
+        <td>❌ 大概率失败</td>
+      </tr>
+      <tr>
+        <td><strong>成本</strong></td>
+        <td>高（稀缺）</td>
+        <td>低</td>
+      </tr>
+      <tr>
+        <td><strong>常见场景</strong></td>
+        <td>本地 ISP 分配的 IP</td>
+        <td>IDC 通过 BGP 广播到其他地区</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <h3>住宅IP vs 数据中心IP</h3>
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>特性</th>
+        <th>住宅IP（Residential）</th>
+        <th>数据中心IP（Datacenter）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>来源</strong></td>
+        <td>家庭宽带 ISP</td>
+        <td>云服务商（AWS、GCP、阿里云等）</td>
+      </tr>
+      <tr>
+        <td><strong>ASN 归属</strong></td>
+        <td>家宽运营商（如 Comcast、NTT）</td>
+        <td>IDC（如 AS16509 Amazon）</td>
+      </tr>
+      <tr>
+        <td><strong>流媒体信任度</strong></td>
+        <td>⭐⭐⭐⭐⭐（极高）</td>
+        <td>⭐⭐（低，易被检测）</td>
+      </tr>
+      <tr>
+        <td><strong>成本</strong></td>
+        <td>极高（$10-30/IP/月）</td>
+        <td>低（$2-5/IP/月）</td>
+      </tr>
+      <tr>
+        <td><strong>速度</strong></td>
+        <td>一般（家宽上行带宽小）</td>
+        <td>快（IDC 带宽大）</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div class="tip-box">
+    <span class="tip-label">💡 为什么住宅IP更好</span>
+    <span>流媒体平台默认信任家庭用户，住宅 IP 的 ASN 归属于普通 ISP，不会被识别为代理。</span>
+  </div>
+  
+  <h3>机场如何获取原生IP？</h3>
+  <ul>
+    <li><strong>方法1：直接租用本地 ISP 的服务器</strong>
+      <ul>
+        <li>成本高，但解锁效果最好</li>
+        <li>例如：在日本租用 NTT、KDDI 的服务器</li>
+      </ul>
+    </li>
+    <li><strong>方法2：购买住宅代理（Residential Proxy）</strong>
+      <ul>
+        <li>成本极高，按流量计费</li>
+        <li>常见供应商：Bright Data、Smartproxy</li>
+      </ul>
+    </li>
+    <li><strong>方法3：使用"家宽落地"</strong>
+      <ul>
+        <li>在目标地区部署家用宽带设备</li>
+        <li>成本适中，但维护复杂</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<div class="guide-step-card" id="test">
+  <h2><span class="step-badge">5</span>如何测试节点是否能解锁</h2>
+  
+  <h3>方法1：直接访问流媒体平台</h3>
+  <p><strong>步骤</strong>：</p>
+  <ul>
+    <li>连接到要测试的节点</li>
+    <li>打开 Netflix/Disney+ 等平台</li>
+    <li>尝试播放该地区独占内容</li>
+  </ul>
+  <p><strong>缺点</strong>：需要有对应平台账号。</p>
+  
+  <h3>方法2：使用解锁检测工具</h3>
+  <p><strong>常用工具</strong>：</p>
+  <ul>
+    <li><strong>奈飞小铺检测</strong>：<code>https://www.netflix-news.com/</code></li>
+    <li><strong>RegionRestrictionCheck</strong>：GitHub 开源工具，支持多平台检测</li>
+    <li><strong>IP 质量检测</strong>：<code>https://ipinfo.io/</code>（查看 ASN 归属）</li>
+  </ul>
+  
+  <h3>方法3：查看 IP 类型</h3>
+  <p><strong>工具</strong>：<code>https://whoer.net/</code></p>
+  <p><strong>检查项</strong>：</p>
+  <ul>
+    <li><strong>IP 类型</strong>：Residential（住宅）/ Hosting（托管）/ Mobile（移动）</li>
+    <li><strong>ASN 归属</strong>：是否为知名云服务商（AWS、GCP、Vultr 等）</li>
+    <li><strong>匿名度评分</strong>：分数越高越不像代理</li>
+  </ul>
+  
+  <div class="code-block">
+示例输出：<br>
+IP Type: Residential<br>
+ASN: AS9318 (SK Broadband, 韩国家宽)<br>
+Anonymity Score: 95/100<br>
+→ 这是优质原生 IP，解锁能力强
+  </div>
+  
+  <h3>方法4：DNS 泄露测试</h3>
+  <p><strong>工具</strong>：<code>https://dnsleaktest.com/</code></p>
+  <p><strong>检查</strong>：DNS 解析结果是否与节点地区一致。</p>
+  <p><strong>不一致的例子</strong>：</p>
+  <ul>
+    <li>你用美国节点，但 DNS 返回的是中国电信的服务器 → DNS 泄露</li>
+  </ul>
+</div>
+
+<div class="guide-step-card" id="choose">
+  <h2><span class="step-badge">6</span>如何选择支持流媒体解锁的机场</h2>
+  
+  <h3>✅ 明确标注支持的平台</h3>
+  <p>靠谱的机场会在节点名称或官网明确标注：</p>
+  <ul>
+    <li><code>🇺🇸 美国 01 | Netflix ✓</code></li>
+    <li><code>🇯🇵 日本 02 | Disney+ ✓ | ChatGPT ✓</code></li>
+  </ul>
+  
+  <h3>✅ 有专门的流媒体节点</h3>
+  <p>优质机场会单独提供"流媒体解锁节点"，与普通节点分开：</p>
+  <ul>
+    <li><strong>原因</strong>：流媒体节点成本高，限制使用可以控制成本</li>
+    <li><strong>常见限制</strong>：流媒体节点流量倍率高（如 2x 或 3x）</li>
+  </ul>
+  
+  <h3>✅ 定期更新解锁状态</h3>
+  <p>流媒体平台会不断更新黑名单，机场需要及时换 IP。</p>
+  <p><strong>检查方法</strong>：</p>
+  <ul>
+    <li>看机场 TG 群是否有解锁状态更新公告</li>
+    <li>看官网是否有"流媒体解锁状态"实时监控页面</li>
+  </ul>
+  
+  <h3>✅ 支持按需解锁</h3>
+  <p>有些机场提供"按需解锁"服务：</p>
+  <ul>
+    <li>用户提交需要解锁的平台</li>
+    <li>机场优化特定节点或新增节点</li>
+  </ul>
+  
+  <h3>❌ 避开这些机场</h3>
+  <ul>
+    <li>❌ 宣称"全节点支持 Netflix"但价格极低的（大概率虚假宣传）</li>
+    <li>❌ 节点全部是云服务商 IP（AWS、GCP、Vultr）的</li>
+    <li>❌ 没有明确标注解锁支持的平台的</li>
+    <li>❌ 长期不更新节点的（IP 被封后不换）</li>
+  </ul>
+  
+  <h3>推荐配置方案</h3>
+  <p><strong>方案1：单机场（适合预算有限）</strong></p>
+  <ul>
+    <li>选择明确支持流媒体解锁的中大型机场</li>
+    <li>买标准套餐，包含流媒体节点</li>
+  </ul>
+  
+  <p><strong>方案2：双机场（适合重度用户）</strong></p>
+  <ul>
+    <li><strong>主力机场</strong>：日常使用，速度优先</li>
+    <li><strong>流媒体专用机场</strong>：专门用于 Netflix/Disney+，解锁能力优先</li>
+  </ul>
+  
+  <div class="tip-box">
+    <span class="tip-label">💡 推荐</span>
+    <span>查看 <a href="netflix-airport-2026.html" style="color:var(--accent);text-decoration:underline;">2026年Netflix机场推荐</a>，了解哪些机场解锁能力最强。</span>
+  </div>
+</div>
+
+  </div>
+</div>
+</div></section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <div class="footer-disclaimer">⚠️ 免责声明：本站所有内容仅供学习与技术研究参考，请遵守所在地区相关法律法规。</div>
+      <div>© 2026 勇哥博客 | <a href="about.html" style="color:var(--text-secondary);">关于我们</a></div>
+    </div>
+  </div>
+  <div style="text-align:center;padding:10px 0 0;font-size:12px;opacity:.65;margin-top:14px;border-top:1px solid rgba(128,128,128,.15)">
+    <a href="https://t.me/shinhuw" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">📱 联系我们：<strong>@shinhuw</strong></a>
+  </div>
+</footer>
+
+<script src="analytics.js"></script>
+<script src="indexnow.js" defer></script>
+<script src="app.js"></script>
+</body>
+</html>
