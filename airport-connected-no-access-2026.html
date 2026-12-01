@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="indexnow-key" content="30d99b2fcc4c41d49a3904f88b315cba">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD0C6M8T40"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WD0C6M8T40');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机场显示已连接但打不开网页？5个排查方向（2026）- 勇哥博客</title>
+<meta name="description" content="Clash或Shadowrocket连接成功、状态显示绿灯，但网页打不开或只有部分网站能访问？从系统代理、DNS污染、分流规则误判到防火墙干扰，5个方向逐一排查，附快速测试方法。">
+<meta name="keywords" content="机场已连接打不开网页,机场连上了没网络,系统代理没生效,DNS污染,分流规则错误">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yongjichang.com/airport-connected-no-access-2026">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yongjichang.com/airport-connected-no-access-2026">
+<meta property="og:title" content="机场显示已连接但打不开网页？5个排查方向（2026）">
+<meta property="og:description" content="Clash或Shadowrocket连接成功但网页打不开？从系统代理、DNS、分流规则到防火墙逐一排查。">
+<meta property="og:site_name" content="勇哥博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yongjichang.com/logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="机场显示已连接但打不开网页？5个排查方向（2026）">
+<meta name="twitter:description" content="Clash或Shadowrocket连接成功但网页打不开？从系统代理、DNS、分流规则到防火墙逐一排查。">
+<meta name="twitter:image" content="https://yongjichang.com/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="stylesheet" href="index.css?v=3">
+<link rel="icon" type="image/png" href="logo.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机场显示已连接但打不开网页？5个排查方向","description":"从系统代理、DNS污染、分流规则到防火墙逐一排查机场已连接但无法上网的问题。","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"勇哥博客"},"publisher":{"@type":"Organization","name":"勇哥博客","url":"https://yongjichang.com"}}</script>
+<style>
+.wiki-hero{padding:86px 0 40px;background:var(--gradient-hero);border-bottom:1px solid var(--border)}
+.wiki-layout{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start;margin-top:40px}
+.wiki-sidebar{position:sticky;top:80px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.wiki-sidebar h3{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;font-weight:700}
+.wiki-nav a{display:block;padding:7px 10px;border-radius:var(--radius-sm);font-size:.86rem;color:var(--text-secondary);transition:var(--transition);margin-bottom:2px}
+.wiki-nav a:hover{background:rgba(99,120,255,.08);color:var(--accent)}
+.article-body{padding-bottom:64px}
+.article-body h2{font-size:1.2rem;font-weight:800;margin:40px 0 14px;color:var(--text-primary);scroll-margin-top:90px}
+.article-body h3{font-size:1.02rem;font-weight:700;margin:26px 0 10px;color:var(--text-primary)}
+.article-body p{color:var(--text-secondary);line-height:1.95;font-size:.93rem;margin-bottom:16px}
+.article-body ul,.article-body ol{color:var(--text-secondary);line-height:1.9;font-size:.93rem;padding-left:20px;margin-bottom:16px}
+.article-body li{margin-bottom:7px}
+.article-body strong{color:var(--text-primary)}
+.tip-box{display:flex;gap:12px;background:rgba(34,211,160,.07);border:1px solid rgba(34,211,160,.2);border-radius:var(--radius-sm);padding:14px 18px;margin:20px 0;font-size:.875rem;color:var(--text-secondary);line-height:1.8}
+.tip-label{color:#22d3a0;font-weight:700;white-space:nowrap}
+.warn-box{display:flex;gap:12px;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);border-radius:var(--radius-sm);padding:14px 18px;margin:20px 0;font-size:.875rem;color:var(--text-secondary);line-height:1.8}
+.warn-label{color:#ef4444;font-weight:700;white-space:nowrap}
+.check-step{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:16px 0;border-left:4px solid var(--accent)}
+.step-title{font-weight:700;color:var(--text-primary);margin-bottom:8px;font-size:.97rem}
+.related-box{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin:40px 0}
+.related-box h3{font-size:.9rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;font-weight:700}
+.related-links{display:flex;flex-direction:column;gap:6px}
+.related-links a{font-size:.9rem;color:var(--accent);padding:4px 0}
+@media(max-width:768px){.wiki-layout{grid-template-columns:1fr}.wiki-sidebar{position:static}}
+</style>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yqx34swycg");</script>
+</head>
+<body>
+<nav class="navbar"><div class="navbar-inner">
+  <a href="index.html" class="logo"><img src="logo.webp" alt="勇哥博客" style="width:36px;height:36px;border-radius:50%;object-fit:cover;"><span>勇哥博客</span></a>
+  <div class="nav-links">
+    <a href="index.html">机场推荐</a>
+      <div class="nav-dropdown">
+        <a href="reviews.html">机场评测</a>
+        <div class="nav-dropdown-menu">
+          <a href="reviews/review-yuntu.html">☁️ 云图机场评测</a>
+          <a href="reviews/review-jisuyun.html">⚡ 极速Cloud评测</a>
+          <a href="reviews/review-shunyun.html">⚡ 瞬云评测</a>
+          <a href="reviews/review-huanyuyun.html">🌏 寰宇云评测</a>
+        </div>
+      </div>
+    <a href="compare.html">机场对比</a>
+    <a href="tutorials.html">使用教程</a>
+    <a href="wiki.html" class="active">科普百科</a>
+    <a href="deals.html">优惠专区</a>
+    <a href="about.html">关于我们</a>
+  </div>
+  <button class="menu-toggle" id="menuToggle">☰</button>
+</div></nav>
+<main>
+<div class="mobile-menu" id="mobileMenu"><a href="index.html">🏆 机场推荐</a><a href="reviews.html">📋 机场评测</a><a href="tutorials.html">📖 使用教程</a><a href="wiki.html">🔬 科普百科</a><a href="deals.html">🎁 优惠专区</a></div>
+
+<div class="wiki-hero">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--text-muted);margin-bottom:14px;">
+      <a href="index.html" style="color:var(--text-muted);">首页</a><span>›</span>
+      <a href="airport-error-center.html" style="color:var(--text-muted);">超时报错解决中心</a><span>›</span>
+      <span style="color:var(--text-primary);">已连接无法上网</span>
+    </div>
+    <div class="section-label" style="display:inline-flex;">🌐 故障排查</div>
+    <h1 style="font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;margin-top:12px;max-width:740px;">机场显示已连接<br>但打不开网页？5个排查方向</h1>
+    <p style="color:var(--text-secondary);margin-top:12px;max-width:580px;font-size:.94rem;line-height:1.8;">客户端图标是绿色、节点延迟测试也过了，但网页就是打不开。这种情况最让人抓狂，原因却集中在5个方向，逐一排查。</p>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;font-size:.8rem;color:var(--text-muted);">
+      <span>📅 更新于 2026年11月30日</span>
+      <span>·</span><span>⏱ 阅读约 6 分钟</span>
+      <span>·</span><span>✅ 适合：Clash、Shadowrocket 用户</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+<div class="container">
+<div class="wiki-layout">
+  <div class="wiki-sidebar">
+    <h3>目录</h3>
+    <div class="wiki-nav">
+      <a href="#connected-what">先确认哪种连上了</a>
+      <a href="#system-proxy">系统代理未生效</a>
+      <a href="#dns">DNS污染和泄漏</a>
+      <a href="#rules">分流规则误判</a>
+      <a href="#firewall">防火墙和杀毒软件</a>
+      <a href="#quick-test">临时测试方法</a>
+    </div>
+  </div>
+  <div class="article-body">
+
+    <h2 id="connected-what">先确认你是哪种"连上了"</h2>
+    <p>客户端的"连接成功"和"能上网"其实是两回事。节点延迟测试是你的设备到节点服务器的连通性，它通过了，说明链路没问题。但网页打不开，说明流量没有通过这条链路走，或者走了链路但还有其他问题。</p>
+    <div class="tip-box">
+      <span class="tip-label">💡 判断方法</span>
+      <div>在浏览器访问 <strong>google.com</strong>。如果打不开但 <strong>baidu.com</strong> 能打开，大概率是代理没有接管浏览器流量或分流规则问题。如果两个都打不开，问题可能更底层。</div>
+    </div>
+
+    <h2 id="system-proxy">排查一：系统代理有没有生效</h2>
+    <p>这是最常见的原因。客户端里节点正常，但系统代理没有开启，或者端口被其他软件占用，浏览器的流量根本没有走代理。</p>
+    <div class="check-step">
+      <div class="step-title">检查清单</div>
+      <ul style="margin:0;padding-left:18px;">
+        <li>客户端的"系统代理"开关是否已经打开</li>
+        <li>Windows：设置 → 网络和 Internet → 代理，确认手动代理已开启并指向客户端的端口（常见 7890）</li>
+        <li>Mac：系统设置 → 网络 → 代理，或看 ClashX 菜单里"设置系统代理"是否勾选</li>
+        <li>是否同时开了其他代理工具（Surge、V2RayN 等），互相抢 7890 端口</li>
+      </ul>
+    </div>
+    <div class="warn-box">
+      <span class="warn-label">⚠️ 常见坑</span>
+      <div>上一次异常退出客户端后，系统代理设置可能残留指向一个已经关闭的端口，导致所有网页都打不开。此时关掉系统代理再重开客户端即可恢复。</div>
+    </div>
+
+    <h2 id="dns">排查二：DNS 污染和 DNS 泄漏</h2>
+    <p>系统代理生效了，但域名解析还是用了本地运营商的 DNS，被污染的域名解析到错误 IP，网页照样打不开。</p>
+    <p>表现特征：QQ、微信能用（直连不走域名解析问题），但浏览器打不开 Google；或者打开网页显示证书错误。</p>
+    <p><strong>解决方法：</strong>在 Clash 配置里确认 DNS 设置启用了远端解析（fake-ip 模式或 nameserver 指向 1.1.1.1、8.8.8.8 等），而不是用系统默认 DNS。Shadowrocket 用户可以在设置里开启"DNS 覆盖"。</p>
+
+    <h2 id="rules">排查三：分流规则误判</h2>
+    <p>规则模式（Rule）下，客户端会按规则决定每个请求走代理还是直连。如果规则太旧或匹配错误，你想访问的网站可能被误判成"直连"，在国内网络环境下自然打不开。</p>
+    <p><strong>快速验证：</strong>把客户端切换到<strong>全局模式（Global）</strong>，让所有流量都走代理。如果网页立刻能打开，说明就是分流规则的问题。</p>
+    <p><strong>长期解决：</strong>更新到机场提供的最新配置，或在客户端里为特定域名手动添加规则（如 DOMAIN-SUFFIX,google.com,代理组）。</p>
+    <div class="tip-box">
+      <span class="tip-label">💡 提示</span>
+      <div>测完记得切回规则模式。长期用全局模式会让国内流量也走代理，浪费流量且国内网站变慢。</div>
+    </div>
+
+    <h2 id="firewall">排查四：防火墙和杀毒软件干扰</h2>
+    <p>Windows 上的防火墙或第三方安全软件可能拦截代理客户端的出站连接，导致客户端显示连上了但流量被拦截。</p>
+    <p><strong>检查方法：</strong>临时关闭 Windows Defender 防火墙或第三方杀毒软件的网络防护，测试网页是否能打开。如果关掉后正常，就要在防火墙里把客户端（Clash、Shadowrocket、sing-box）加入白名单。</p>
+
+    <h2 id="quick-test">排查五：临时测试方法验证链路</h2>
+    <p>上面4个方向都查过还是不行？可以用这个方法快速定位问题层：</p>
+    <ol>
+      <li><strong>先测国内网站：</strong>访问 baidu.com，如果也打不开，问题在系统网络层，代理之外的问题。</li>
+      <li><strong>切全局模式：</strong>把客户端改为全局（Global），访问 google.com。如果能打开，是分流规则问题。</li>
+      <li><strong>换个节点：</strong>换到同地区的不同节点。如果某些节点能用，说明那几个节点IP有问题。</li>
+      <li><strong>重启设备：</strong>完整重启电脑或手机，再测一次。系统代理残留状态在重启后会清除。</li>
+    </ol>
+    <div class="tip-box">
+      <span class="tip-label">💡 还是不行？</span>
+      <div>把你的情况（客户端版本、系统版本、节点测延迟结果、能/不能访问的网站）发给机场客服，这些信息能帮他们快速判断是否是服务器侧问题。</div>
+    </div>
+
+    <div class="related-box">
+      <h3>🔗 超时报错专题</h3>
+      <div class="related-links">
+        <a href="airport-error-center.html">↩ 返回：机场超时报错解决中心</a>
+        <a href="airport-node-timeout-fix-2026.html">⏱ 节点全部超时的分步排查方法</a>
+        <a href="airport-subscription-failed-2026.html">📡 订阅更新失败/403/404 怎么解决</a>
+        <a href="airport-account-banned-2026.html">🚫 账号被封或429限流怎么处理</a>
+        <a href="airport-slow-speed-fix-2026.html">⚡ 机场速度慢的完整诊断指南</a>
+        <a href="airport-client-errors-2026.html">🛠 Clash/Shadowrocket/sing-box报错大全</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p style="color:var(--text-muted);font-size:.85rem;line-height:1.8;margin:0;">
+      © 2026 勇哥博客 | <a href="about.html" style="color:var(--text-secondary);">关于我们</a>
+    </p>
+  </div>
+  <div style="text-align:center;padding:10px 0 0;font-size:12px;opacity:.65;margin-top:14px;border-top:1px solid rgba(128,128,128,.15)">
+    <a href="https://t.me/shinhuw" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">📱 联系我们：<strong>@shinhuw</strong></a>
+  </div>
+</footer>
+<script src="indexnow.js" defer></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="indexnow-key" content="30d99b2fcc4c41d49a3904f88b315cba">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD0C6M8T40"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WD0C6M8T40');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机场客户端常见报错大全：Clash / Shadowrocket / sing-box（2026）- 勇哥博客</title>
+<meta name="description" content="Clash/Clash Verge、Shadowrocket、sing-box、NekoBox常见报错代码含义一览，配对应解决方法，快速定位问题是配置错误、订阅过期还是节点故障，适合各平台机场客户端用户参考。">
+<meta name="keywords" content="Clash报错,Shadowrocket报错,sing-box报错,机场客户端报错,NekoBox报错">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yongjichang.com/airport-client-errors-2026">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yongjichang.com/airport-client-errors-2026">
+<meta property="og:title" content="机场客户端常见报错大全：Clash / Shadowrocket / sing-box（2026）">
+<meta property="og:description" content="Clash/Clash Verge、Shadowrocket、sing-box常见报错代码含义和解决方法一览。">
+<meta property="og:site_name" content="勇哥博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yongjichang.com/logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="机场客户端常见报错大全：Clash / Shadowrocket / sing-box（2026）">
+<meta name="twitter:description" content="Clash、Shadowrocket、sing-box常见报错代码含义和解决方法一览。">
+<meta name="twitter:image" content="https://yongjichang.com/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="stylesheet" href="index.css?v=3">
+<link rel="icon" type="image/png" href="logo.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机场客户端常见报错大全：Clash / Shadowrocket / sing-box","description":"Clash、Shadowrocket、sing-box常见报错代码含义和解决方法一览。","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"勇哥博客"},"publisher":{"@type":"Organization","name":"勇哥博客","url":"https://yongjichang.com"}}</script>
+<style>
+.wiki-hero{padding:86px 0 40px;background:var(--gradient-hero);border-bottom:1px solid var(--border)}
+.wiki-layout{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start;margin-top:40px}
+.wiki-sidebar{position:sticky;top:80px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.wiki-sidebar h3{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;font-weight:700}
+.wiki-nav a{display:block;padding:7px 10px;border-radius:var(--radius-sm);font-size:.86rem;color:var(--text-secondary);transition:var(--transition);margin-bottom:2px}
+.wiki-nav a:hover{background:rgba(99,120,255,.08);color:var(--accent)}
+.article-body{padding-bottom:64px}
+.article-body h2{font-size:1.2rem;font-weight:800;margin:40px 0 14px;color:var(--text-primary);scroll-margin-top:90px}
+.article-body h3{font-size:1.02rem;font-weight:700;margin:26px 0 10px;color:var(--text-primary)}
+.article-body p{color:var(--text-secondary);line-height:1.95;font-size:.93rem;margin-bottom:16px}
+.article-body ul,.article-body ol{color:var(--text-secondary);line-height:1.9;font-size:.93rem;padding-left:20px;margin-bottom:16px}
+.article-body li{margin-bottom:7px}
+.article-body strong{color:var(--text-primary)}
+.tip-box{display:flex;gap:12px;background:rgba(34,211,160,.07);border:1px solid rgba(34,211,160,.2);border-radius:var(--radius-sm);padding:14px 18px;margin:20px 0;font-size:.875rem;color:var(--text-secondary);line-height:1.8}
+.tip-label{color:#22d3a0;font-weight:700;white-space:nowrap}
+.err-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.875rem}
+.err-table th{background:rgba(99,120,255,.08);padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);color:var(--text-secondary);font-weight:600}
+.err-table td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text-secondary);vertical-align:top}
+.err-table tr:last-child td{border-bottom:none}
+.err-table td:first-child{font-family:monospace;font-size:.82rem;color:#f59e0b;white-space:nowrap}
+.client-section{margin:28px 0 10px;padding:12px 18px;background:rgba(99,120,255,.06);border-radius:var(--radius-sm);border-left:3px solid var(--accent);font-weight:700;color:var(--text-primary)}
+.related-box{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin:40px 0}
+.related-box h3{font-size:.9rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;font-weight:700}
+.related-links{display:flex;flex-direction:column;gap:6px}
+.related-links a{font-size:.9rem;color:var(--accent);padding:4px 0}
+@media(max-width:768px){.wiki-layout{grid-template-columns:1fr}.wiki-sidebar{position:static}.err-table{font-size:.8rem}}
+</style>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yqx34swycg");</script>
+</head>
+<body>
+<nav class="navbar"><div class="navbar-inner">
+  <a href="index.html" class="logo"><img src="logo.webp" alt="勇哥博客" style="width:36px;height:36px;border-radius:50%;object-fit:cover;"><span>勇哥博客</span></a>
+  <div class="nav-links">
+    <a href="index.html">机场推荐</a>
+      <div class="nav-dropdown">
+        <a href="reviews.html">机场评测</a>
+        <div class="nav-dropdown-menu">
+          <a href="reviews/review-yuntu.html">☁️ 云图机场评测</a>
+          <a href="reviews/review-jisuyun.html">⚡ 极速Cloud评测</a>
+          <a href="reviews/review-shunyun.html">⚡ 瞬云评测</a>
+          <a href="reviews/review-huanyuyun.html">🌏 寰宇云评测</a>
+        </div>
+      </div>
+    <a href="compare.html">机场对比</a>
+    <a href="tutorials.html">使用教程</a>
+    <a href="wiki.html" class="active">科普百科</a>
+    <a href="deals.html">优惠专区</a>
+    <a href="about.html">关于我们</a>
+  </div>
+  <button class="menu-toggle" id="menuToggle">☰</button>
+</div></nav>
+<main>
+<div class="mobile-menu" id="mobileMenu"><a href="index.html">🏆 机场推荐</a><a href="reviews.html">📋 机场评测</a><a href="tutorials.html">📖 使用教程</a><a href="wiki.html">🔬 科普百科</a><a href="deals.html">🎁 优惠专区</a></div>
+
+<div class="wiki-hero">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--text-muted);margin-bottom:14px;">
+      <a href="index.html" style="color:var(--text-muted);">首页</a><span>›</span>
+      <a href="airport-error-center.html" style="color:var(--text-muted);">超时报错解决中心</a><span>›</span>
+      <span style="color:var(--text-primary);">客户端报错大全</span>
+    </div>
+    <div class="section-label" style="display:inline-flex;">🛠 客户端报错</div>
+    <h1 style="font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;margin-top:12px;max-width:740px;">机场客户端常见报错大全<br>Clash / Shadowrocket / sing-box</h1>
+    <p style="color:var(--text-secondary);margin-top:12px;max-width:580px;font-size:.94rem;line-height:1.8;">客户端弹了一堆英文报错看不懂？这里整理了各主流客户端的常见错误提示，每条都有原因说明和对应解法。</p>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;font-size:.8rem;color:var(--text-muted);">
+      <span>📅 更新于 2026年11月30日</span>
+      <span>·</span><span>⏱ 阅读约 7 分钟</span>
+      <span>·</span><span>✅ 适合：所有客户端用户</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+<div class="container">
+<div class="wiki-layout">
+  <div class="wiki-sidebar">
+    <h3>目录</h3>
+    <div class="wiki-nav">
+      <a href="#how-to-read">读懂报错的思路</a>
+      <a href="#clash">Clash / Clash Verge</a>
+      <a href="#shadowrocket">Shadowrocket</a>
+      <a href="#singbox">sing-box / NekoBox</a>
+      <a href="#network-errors">通用网络层报错</a>
+      <a href="#contact-support">还是不懂怎么找客服</a>
+    </div>
+  </div>
+  <div class="article-body">
+
+    <h2 id="how-to-read">读懂报错的基本思路</h2>
+    <p>大多数客户端报错可以分三类：<strong>配置错误</strong>（订阅格式不对、版本不兼容）、<strong>网络错误</strong>（连不上、超时、被拒绝）、<strong>账号错误</strong>（订阅过期、被封）。先判断属于哪类，再找对应原因。</p>
+    <p>记住一个规律：<strong>出现在更新订阅时的报错</strong>通常和账号/链接有关；<strong>出现在连接节点时的报错</strong>通常和网络/配置有关。</p>
+
+    <h2 id="clash">Clash / Clash Verge 常见报错</h2>
+    <div class="client-section">📌 Clash for Windows / Clash Verge / ClashX</div>
+    <table class="err-table">
+      <tr><th>报错信息</th><th>含义</th><th>解决方法</th></tr>
+      <tr><td>invalid config</td><td>配置文件格式错误</td><td>重新下载订阅，不要手动编辑订阅文件</td></tr>
+      <tr><td>proxy 7890 already in use</td><td>7890 端口被其他程序占用</td><td>关闭其他代理软件，或在设置里改用其他端口</td></tr>
+      <tr><td>subscription timeout</td><td>下载订阅超时</td><td>确认网络正常，重试；或检查订阅域名是否被墙</td></tr>
+      <tr><td>no such selector</td><td>配置里引用了不存在的代理组</td><td>重新下载订阅，不要混用不同机场的配置片段</td></tr>
+      <tr><td>connect refused</td><td>节点拒绝了连接请求</td><td>该节点IP可能被封，换一个节点</td></tr>
+      <tr><td>TLS handshake failure</td><td>TLS 握手失败</td><td>检查系统时间是否准确，误差大会导致此错误</td></tr>
+      <tr><td>marshal error</td><td>订阅内容格式无法解析</td><td>确认选择了 Clash 格式的订阅链接，而不是 v2ray 或 ss 格式</td></tr>
+      <tr><td>cannot find credentials</td><td>节点认证信息缺失</td><td>重新获取订阅链接，原链接可能已失效</td></tr>
+    </table>
+
+    <h2 id="shadowrocket">Shadowrocket 常见报错（iOS）</h2>
+    <div class="client-section">📌 Shadowrocket / Quantumult X / Surge（iOS）</div>
+    <table class="err-table">
+      <tr><th>报错信息</th><th>含义</th><th>解决方法</th></tr>
+      <tr><td>The network connection was lost</td><td>连接在中途断开</td><td>换节点，或检查 iOS 后台被系统杀掉了应用</td></tr>
+      <tr><td>Could not connect to the server</td><td>无法连接到节点服务器</td><td>节点超时或IP被封，换节点</td></tr>
+      <tr><td>Subscription fetch failed</td><td>订阅拉取失败</td><td>检查订阅链接是否有效，网络是否正常</td></tr>
+      <tr><td>VPN configuration is invalid</td><td>VPN 配置文件损坏</td><td>删除 VPN 配置，重新导入订阅</td></tr>
+      <tr><td>No available server</td><td>配置里没有可用节点</td><td>更新订阅，或检查账号是否过期</td></tr>
+    </table>
+
+    <h2 id="singbox">sing-box / NekoBox 常见报错</h2>
+    <div class="client-section">📌 sing-box / NekoBox / NekoRay</div>
+    <table class="err-table">
+      <tr><th>报错信息</th><th>含义</th><th>解决方法</th></tr>
+      <tr><td>parse config: ...</td><td>配置文件解析失败</td><td>重新导入订阅，确保使用 sing-box 格式而不是 Clash 格式</td></tr>
+      <tr><td>dial tcp: i/o timeout</td><td>连接节点超时</td><td>节点超时，换节点或检查线路</td></tr>
+      <tr><td>connection refused</td><td>连接被拒绝</td><td>节点IP被封或端口不可用，换节点</td></tr>
+      <tr><td>certificate verify failed</td><td>SSL 证书验证失败</td><td>检查系统时间，或该节点证书已过期，换节点</td></tr>
+      <tr><td>too many open files</td><td>系统文件描述符不足</td><td>重启设备，Linux用户可提升ulimit限制</td></tr>
+      <tr><td>subscription decode error</td><td>订阅内容解码失败</td><td>确认使用 sing-box JSON 格式订阅，而不是 Base64 或 Clash YAML</td></tr>
+    </table>
+
+    <h2 id="network-errors">通用网络层报错（所有客户端）</h2>
+    <p>这些错误出现在任何客户端里意思都一样：</p>
+    <table class="err-table">
+      <tr><th>报错</th><th>含义</th><th>解决方法</th></tr>
+      <tr><td>timeout / i/o timeout</td><td>连接在规定时间内没有回应</td><td>换节点；检查本地网络是否正常</td></tr>
+      <tr><td>connection refused</td><td>目标端口拒绝了连接</td><td>节点IP或端口被封，换节点</td></tr>
+      <tr><td>no route to host</td><td>找不到到达目标的路由</td><td>本地网络问题，或节点IP完全不可达</td></tr>
+      <tr><td>TLS: bad record MAC</td><td>TLS 数据包被篡改或损坏</td><td>可能在GFW主动探测后被干扰，换协议或节点</td></tr>
+      <tr><td>EOF</td><td>连接在预期之前被对方关闭</td><td>节点被封或协议被识别，换节点或协议</td></tr>
+      <tr><td>context deadline exceeded</td><td>操作超时</td><td>与 timeout 一样，换节点或检查网络</td></tr>
+    </table>
+
+    <h2 id="contact-support">看完还是不懂？怎么找客服</h2>
+    <p>发给客服之前，把这些信息准备好，可以大幅提高回复效率：</p>
+    <ul>
+      <li>报错的<strong>完整文字</strong>（截图最好，不要只说"报错了"）</li>
+      <li>使用的<strong>客户端名称和版本</strong>（如 Clash Verge 1.7.4）</li>
+      <li>报错是在<strong>更新订阅时</strong>还是<strong>连接节点时</strong>出现的</li>
+      <li>已经尝试过的操作（如重启客户端、换节点等）</li>
+      <li>问题是否只在特定时段出现</li>
+    </ul>
+
+    <div class="related-box">
+      <h3>🔗 超时报错专题</h3>
+      <div class="related-links">
+        <a href="airport-error-center.html">↩ 返回：机场超时报错解决中心</a>
+        <a href="airport-node-timeout-fix-2026.html">⏱ 节点全部超时的分步排查方法</a>
+        <a href="airport-subscription-failed-2026.html">📡 订阅更新失败/403/404 怎么解决</a>
+        <a href="airport-connected-no-access-2026.html">🌐 已连接但打不开网页的排查方法</a>
+        <a href="airport-account-banned-2026.html">🚫 账号被封或429限流怎么处理</a>
+        <a href="airport-slow-speed-fix-2026.html">⚡ 机场速度慢的完整诊断指南</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p style="color:var(--text-muted);font-size:.85rem;line-height:1.8;margin:0;">
+      © 2026 勇哥博客 | <a href="about.html" style="color:var(--text-secondary);">关于我们</a>
+    </p>
+  </div>
+  <div style="text-align:center;padding:10px 0 0;font-size:12px;opacity:.65;margin-top:14px;border-top:1px solid rgba(128,128,128,.15)">
+    <a href="https://t.me/shinhuw" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">📱 联系我们：<strong>@shinhuw</strong></a>
+  </div>
+</footer>
+<script src="indexnow.js" defer></script>
+<script src="app.js"></script>
+</body>
+</html>

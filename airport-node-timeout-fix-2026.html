@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="indexnow-key" content="30d99b2fcc4c41d49a3904f88b315cba">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD0C6M8T40"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WD0C6M8T40');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机场节点全部超时怎么办？分步排查指南（2026）- 勇哥博客</title>
+<meta name="description" content="机场节点测延迟全部超时？分清单个节点超时和全局超时的区别，按本地网络、客户端配置、线路故障逐层排查，附常用节点测试方法和切换策略，快速判断是本机问题还是机场线路故障。">
+<meta name="keywords" content="机场节点超时,节点全部超时,机场timeout,节点超时怎么办,机场延迟高">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yongjichang.com/airport-node-timeout-fix-2026">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yongjichang.com/airport-node-timeout-fix-2026">
+<meta property="og:title" content="机场节点全部超时怎么办？分步排查指南（2026）">
+<meta property="og:description" content="机场节点测延迟全部超时？分清单个节点超时和全局超时的区别，按本地网络、客户端配置、线路故障逐层排查。">
+<meta property="og:site_name" content="勇哥博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yongjichang.com/logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="机场节点全部超时怎么办？分步排查指南（2026）">
+<meta name="twitter:description" content="分清单个节点超时和全局超时的区别，按本地网络、客户端、线路故障逐层排查。">
+<meta name="twitter:image" content="https://yongjichang.com/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="stylesheet" href="index.css?v=3">
+<link rel="icon" type="image/png" href="logo.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机场节点全部超时怎么办？分步排查指南","description":"按本地网络、客户端配置、线路故障逐层排查机场节点超时问题。","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"勇哥博客"},"publisher":{"@type":"Organization","name":"勇哥博客","url":"https://yongjichang.com"}}</script>
+<style>
+.wiki-hero{padding:86px 0 40px;background:var(--gradient-hero);border-bottom:1px solid var(--border)}
+.wiki-layout{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start;margin-top:40px}
+.wiki-sidebar{position:sticky;top:80px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.wiki-sidebar h3{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;font-weight:700}
+.wiki-nav a{display:block;padding:7px 10px;border-radius:var(--radius-sm);font-size:.86rem;color:var(--text-secondary);transition:var(--transition);margin-bottom:2px}
+.wiki-nav a:hover{background:rgba(99,120,255,.08);color:var(--accent)}
+.article-body{padding-bottom:64px}
+.article-body h2{font-size:1.2rem;font-weight:800;margin:40px 0 14px;color:var(--text-primary);scroll-margin-top:90px}
+.article-body h3{font-size:1.02rem;font-weight:700;margin:26px 0 10px;color:var(--text-primary)}
+.article-body p{color:var(--text-secondary);line-height:1.95;font-size:.93rem;margin-bottom:16px}
+.article-body ul,.article-body ol{color:var(--text-secondary);line-height:1.9;font-size:.93rem;padding-left:20px;margin-bottom:16px}
+.article-body li{margin-bottom:7px}
+.article-body strong{color:var(--text-primary)}
+.tip-box{display:flex;gap:12px;background:rgba(34,211,160,.07);border:1px solid rgba(34,211,160,.2);border-radius:var(--radius-sm);padding:14px 18px;margin:20px 0;font-size:.875rem;color:var(--text-secondary);line-height:1.8}
+.tip-label{color:#22d3a0;font-weight:700;white-space:nowrap}
+.warn-box{display:flex;gap:12px;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);border-radius:var(--radius-sm);padding:14px 18px;margin:20px 0;font-size:.875rem;color:var(--text-secondary);line-height:1.8}
+.warn-label{color:#ef4444;font-weight:700;white-space:nowrap}
+.check-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.875rem}
+.check-table th{background:rgba(99,120,255,.08);padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);color:var(--text-secondary);font-weight:600}
+.check-table td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text-secondary)}
+.check-table tr:last-child td{border-bottom:none}
+.related-box{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin:40px 0}
+.related-box h3{font-size:.9rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;font-weight:700}
+.related-links{display:flex;flex-direction:column;gap:6px}
+.related-links a{font-size:.9rem;color:var(--accent);padding:4px 0}
+@media(max-width:768px){.wiki-layout{grid-template-columns:1fr}.wiki-sidebar{position:static}}
+</style>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yqx34swycg");</script>
+</head>
+<body>
+<nav class="navbar"><div class="navbar-inner">
+  <a href="index.html" class="logo"><img src="logo.webp" alt="勇哥博客" style="width:36px;height:36px;border-radius:50%;object-fit:cover;"><span>勇哥博客</span></a>
+  <div class="nav-links">
+    <a href="index.html">机场推荐</a>
+      <div class="nav-dropdown">
+        <a href="reviews.html">机场评测</a>
+        <div class="nav-dropdown-menu">
+          <a href="reviews/review-yuntu.html">☁️ 云图机场评测</a>
+          <a href="reviews/review-jisuyun.html">⚡ 极速Cloud评测</a>
+          <a href="reviews/review-shunyun.html">⚡ 瞬云评测</a>
+          <a href="reviews/review-huanyuyun.html">🌏 寰宇云评测</a>
+        </div>
+      </div>
+    <a href="compare.html">机场对比</a>
+    <a href="tutorials.html">使用教程</a>
+    <a href="wiki.html" class="active">科普百科</a>
+    <a href="deals.html">优惠专区</a>
+    <a href="about.html">关于我们</a>
+  </div>
+  <button class="menu-toggle" id="menuToggle">☰</button>
+</div></nav>
+<main>
+<div class="mobile-menu" id="mobileMenu"><a href="index.html">🏆 机场推荐</a><a href="reviews.html">📋 机场评测</a><a href="tutorials.html">📖 使用教程</a><a href="wiki.html">🔬 科普百科</a><a href="deals.html">🎁 优惠专区</a></div>
+
+<div class="wiki-hero">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--text-muted);margin-bottom:14px;">
+      <a href="index.html" style="color:var(--text-muted);">首页</a><span>›</span>
+      <a href="airport-error-center.html" style="color:var(--text-muted);">超时报错解决中心</a><span>›</span>
+      <span style="color:var(--text-primary);">节点超时排查</span>
+    </div>
+    <div class="section-label" style="display:inline-flex;">⏱ 故障排查</div>
+    <h1 style="font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;margin-top:12px;max-width:740px;">机场节点全部超时怎么办？<br>分步排查指南</h1>
+    <p style="color:var(--text-secondary);margin-top:12px;max-width:580px;font-size:.94rem;line-height:1.8;">打开客户端一看，测延迟全是超时？别急着换机场。先分清是单个节点的问题还是全局故障，再按顺序排查，通常几分钟就能定位。</p>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;font-size:.8rem;color:var(--text-muted);">
+      <span>📅 更新于 2026年11月30日</span>
+      <span>·</span><span>⏱ 阅读约 6 分钟</span>
+      <span>·</span><span>✅ 适合：所有机场用户</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+<div class="container">
+<div class="wiki-layout">
+
+  <div class="wiki-sidebar">
+    <h3>目录</h3>
+    <div class="wiki-nav">
+      <a href="#what-is-timeout">节点超时是什么</a>
+      <a href="#single-vs-all">单节点 vs 全局超时</a>
+      <a href="#steps">五步排查法</a>
+      <a href="#airport-side">机场侧故障特征</a>
+      <a href="#peak-vs-block">高峰拥塞和线路封锁</a>
+      <a href="#habits">预防习惯</a>
+    </div>
+  </div>
+
+  <div class="article-body">
+
+    <h2 id="what-is-timeout">节点超时是什么</h2>
+    <p>在 Clash、Shadowrocket 等客户端里对节点做延迟测试，正常节点会在几百毫秒内返回结果。如果一个节点在设定时间内（通常 5 秒）没有任何回应，客户端就会标记为"超时"（timeout）。</p>
+    <p>超时只说明一件事：<strong>你的设备到这个节点入口的链路没有回应</strong>。但"没有回应"的原因可能在你这边、在机场那边，也可能在中间链路上。所以排查的目标不是"修复超时"，而是找出断在哪一层。</p>
+
+    <div class="tip-box">
+      <span class="tip-label">💡 核心思路</span>
+      <div>超时 = 链路无回应。排查就是从"你的设备"开始，一层层往外测试，直到找到断点在哪一环。</div>
+    </div>
+
+    <h2 id="single-vs-all">先判断：单节点超时还是全局超时</h2>
+    <p>这一步最重要，直接决定后面怎么查。</p>
+    <table class="check-table">
+      <tr><th>现象</th><th>大概率原因</th><th>先做什么</th></tr>
+      <tr><td>只有1-2个节点超时</td><td>这几个节点IP被封或已下线</td><td>直接换同地区其他节点</td></tr>
+      <tr><td>某个地区全部超时</td><td>该地区线路故障或集中封锁</td><td>换另一地区节点测试</td></tr>
+      <tr><td>所有节点全部超时</td><td>本机问题、客户端问题或机场全面故障</td><td>按以下5步排查</td></tr>
+    </table>
+    <div class="warn-box">
+      <span class="warn-label">⚠️ 注意</span>
+      <div>如果只有几个节点超时，不要急着联系客服或换机场，这是正常的节点轮换和IP封锁，直接切换就行。全部超时才需要认真排查。</div>
+    </div>
+
+    <h2 id="steps">五步排查法</h2>
+
+    <h3>第一步：确认基础网络没问题</h3>
+    <p>先关掉客户端，直接访问国内网站（比如百度、bilibili），确认你的网络本身是正常的。如果国内网站也打不开，问题在你的网络本身，而不是机场。</p>
+
+    <h3>第二步：重启客户端</h3>
+    <p>完全退出（不是最小化）客户端再重新打开，然后手动点击"更新订阅"，等更新完成后再测延迟。很多"全部超时"的情况是客户端运行久了状态混乱，重启就解决了。</p>
+
+    <h3>第三步：检查系统时间</h3>
+    <p>时间偏差超过 ±5 分钟会导致 TLS 握手失败，表现就是所有节点超时或连接被拒绝。在手机或电脑上确认时间设置为自动同步，校准后重新测试。</p>
+
+    <h3>第四步：换个地区测试</h3>
+    <p>如果日本节点全超时，换香港或新加坡节点测一下。如果另一个地区能连上，说明日本线路有问题，不是全局故障。如果所有地区都超时，继续第五步。</p>
+
+    <h3>第五步：确认机场是否全面故障</h3>
+    <p>用浏览器（不开代理）直接访问机场官网或面板。如果官网和面板都能打开但节点全超时，大概率是线路或配置发布问题，可以联系客服。如果官网连面板都打不开，可能是机场服务器故障，等待并关注机场的 Telegram 群公告。</p>
+
+    <h2 id="airport-side">这些特征说明是机场侧故障</h2>
+    <ul>
+      <li><strong>所有地区节点同时超时</strong>，而昨天还是正常的</li>
+      <li>机场面板能打开，但节点测速全部无响应</li>
+      <li>机场 Telegram 群里其他用户也在反馈相同问题</li>
+      <li>机场发了公告说线路维护或配置更新</li>
+    </ul>
+    <p>遇到这种情况，不需要继续折腾本地配置。等机场公告或直接发工单给客服，把"所有节点超时，官网可访问，时间是XXX"这些信息告诉他们。</p>
+
+    <h2 id="peak-vs-block">晚高峰拥塞和线路封锁的区别</h2>
+    <p>这两种情况很容易混淆，但处理方式不同。</p>
+    <p><strong>晚高峰拥塞（20:00-23:00）：</strong>节点能连上，但延迟高（500ms+）或速度很慢。换一个该地区的其他节点，或等到凌晨测试，通常会恢复。这是正常的，尤其是共享带宽的中转机场。</p>
+    <p><strong>线路封锁：</strong>节点测延迟直接显示超时，无法连上。这种情况不会因为等待而自动好转，机场需要更换IP或更新协议配置。有些机场会在几小时内发新节点，有些可能要等几天。</p>
+    <div class="tip-box">
+      <span class="tip-label">💡 判断技巧</span>
+      <div>凌晨（凌晨2-4点）测试延迟，如果节点能连上，是拥塞；如果仍然超时，是封锁。</div>
+    </div>
+
+    <h2 id="habits">预防超时的使用习惯</h2>
+    <ul>
+      <li><strong>订阅一个备用机场：</strong>主力机场故障时，不会陷入完全没网的状态。可以选一个月付便宜套餐备用。</li>
+      <li><strong>不要只依赖某一个地区：</strong>在客户端里同时保留日本、香港和新加坡节点，某个地区故障时立刻切换。</li>
+      <li><strong>关注机场 TG 群：</strong>机场维护公告通常先发在群里，遇到问题先看群，省得自己反复测试。</li>
+      <li><strong>定期更新订阅：</strong>手动每周更新一次就够，不需要设置过高的自动更新频率，避免触发频率限制。</li>
+    </ul>
+
+    <div class="related-box">
+      <h3>🔗 超时报错专题</h3>
+      <div class="related-links">
+        <a href="airport-error-center.html">↩ 返回：机场超时报错解决中心</a>
+        <a href="airport-subscription-failed-2026.html">📡 订阅更新失败/403/404 怎么解决</a>
+        <a href="airport-connected-no-access-2026.html">🌐 已连接但打不开网页的排查方法</a>
+        <a href="airport-account-banned-2026.html">🚫 账号被封或429限流怎么处理</a>
+        <a href="airport-slow-speed-fix-2026.html">⚡ 机场速度慢的完整诊断指南</a>
+        <a href="airport-client-errors-2026.html">🛠 Clash/Shadowrocket/sing-box报错大全</a>
+        <a href="airport-connection-troubleshooting-2026.html">📋 机场连接故障通用排查清单</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p style="color:var(--text-muted);font-size:.85rem;line-height:1.8;margin:0;">
+      © 2026 勇哥博客 | <a href="about.html" style="color:var(--text-secondary);">关于我们</a>
+    </p>
+  </div>
+  <div style="text-align:center;padding:10px 0 0;font-size:12px;opacity:.65;margin-top:14px;border-top:1px solid rgba(128,128,128,.15)">
+    <a href="https://t.me/shinhuw" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">📱 联系我们：<strong>@shinhuw</strong></a>
+  </div>
+</footer>
+<script src="indexnow.js" defer></script>
+<script src="app.js"></script>
+</body>
+</html>
