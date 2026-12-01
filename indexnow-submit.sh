@@ -10,7 +10,13 @@ KEY_LOCATION="https://${HOST}/${KEY}.txt"
 
 # 要提交的 URL 列表
 URLS=(
-  "https://${HOST}/rankings"
+  "https://${HOST}/airport-error-center"
+  "https://${HOST}/airport-node-timeout-fix-2026"
+  "https://${HOST}/airport-subscription-failed-2026"
+  "https://${HOST}/airport-connected-no-access-2026"
+  "https://${HOST}/airport-account-banned-2026"
+  "https://${HOST}/airport-slow-speed-fix-2026"
+  "https://${HOST}/airport-client-errors-2026"
   "https://${HOST}/"
 )
 
