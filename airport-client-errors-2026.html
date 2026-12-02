@@ -177,6 +177,83 @@
       <tr><td>context deadline exceeded</td><td>操作超时</td><td>与 timeout 一样，换节点或检查网络</td></tr>
     </table>
 
+    <h2>快速诊断：是客户端问题还是机场问题？</h2>
+    <p>遇到报错时，第一步是判断问题出在哪一端，这样可以避免盲目换机场或重装客户端。</p>
+    <table class="err-table">
+      <tr><th>现象</th><th>可能原因</th><th>快速验证方法</th></tr>
+      <tr><td>只有某个客户端报错，其他客户端正常</td><td>客户端问题</td><td>用另一个客户端导入同一订阅链接，测试是否正常</td></tr>
+      <tr><td>所有客户端都报错</td><td>机场或订阅链接问题</td><td>检查机场官网是否能打开，重新获取订阅链接重试</td></tr>
+      <tr><td>本地测试 DNS 能打开国内网站，但客户端打不开</td><td>代理配置问题</td><td>尝试全局模式而不是规则模式，或更新规则库</td></tr>
+      <tr><td>某个地区的所有节点都报错，其他地区正常</td><td>该地区线路问题</td><td>这是机场侧问题，只能换地区或等待恢复</td></tr>
+      <tr><td>白天正常，晚上报错</td><td>晚高峰拥塞</td><td>正常现象，换节点或在非高峰时段使用</td></tr>
+    </table>
+
+    <h2>各客户端日志文件位置</h2>
+    <p>向机场客服反馈问题时，提供日志文件会大大加速诊断速度。以下是常见客户端的日志位置：</p>
+
+    <h3>Windows</h3>
+    <ul>
+      <li><strong>Clash Verge:</strong> %AppData%/clash-verge/logs/ 或 C:\Users\[用户名]\AppData\Roaming\clash-verge\logs\</li>
+      <li><strong>Clash for Windows:</strong> %AppData%/Clash for Windows/ 或 %USERPROFILE%\.config\clash\</li>
+      <li><strong>v2rayN:</strong> %AppData%/v2rayN/ 文件夹内的日志文件</li>
+    </ul>
+
+    <h3>macOS</h3>
+    <ul>
+      <li><strong>Clash Verge:</strong> ~/Library/Application Support/clash-verge/logs/</li>
+      <li><strong>ClashX Meta:</strong> ~/Library/Application Support/ClashX/logs/</li>
+      <li><strong>sing-box (desktop):</strong> ~/.config/sing-box/logs/</li>
+    </ul>
+
+    <h3>iOS (Shadowrocket)</h3>
+    <ul>
+      <li>在 Shadowrocket 应用内选择 Settings → Debug → Export Logs</li>
+      <li>选择导出方式（通常可发送到邮件或保存到 Files 应用）</li>
+    </ul>
+
+    <h3>Android</h3>
+    <ul>
+      <li><strong>Clash for Android:</strong> 应用内 Settings → About → View Logs</li>
+      <li><strong>Surfboard:</strong> 应用内菜单 → 更多 → 日志</li>
+      <li><strong>sing-box (mobile):</strong> 应用内 Settings → Log</li>
+    </ul>
+
+    <h2>常见配置文件语法错误</h2>
+    <p>这些是订阅导入或手动配置时最容易犯的错误。自己搭建配置时要特别注意：</p>
+
+    <h3>YAML 格式错误（Clash）</h3>
+    <ul>
+      <li><strong>缩进不对：</strong>YAML 使用空格缩进（通常 2 个空格），不能用 Tab 键。错误的缩进会导致 "invalid config" 错误</li>
+      <li><strong>冒号后面没有空格：</strong>应该写 "key: value"，不能写 "key:value"</li>
+      <li><strong>列表格式错误：</strong>列表项应该用 "-" 开头，如：<br/>
+        <code>proxies:<br/>
+        &nbsp;- name: node1<br/>
+        &nbsp;&nbsp;server: 1.1.1.1</code></li>
+      <li><strong>特殊字符未转义：</strong>密码或 URL 中包含特殊字符（如 @、#、:）需要用引号括起来</li>
+    </ul>
+
+    <h3>JSON 格式错误（sing-box）</h3>
+    <ul>
+      <li><strong>尾部逗号：</strong>JSON 最后一个字段后面不能有逗号。 ❌ {"a":1, "b":2,} 应该改成 ✅ {"a":1, "b":2}</li>
+      <li><strong>引号不匹配：</strong>所有字符串都必须用双引号括起来，不能用单引号</li>
+      <li><strong>缺少必填字段：</strong>比如节点配置缺少 type、server、port 等必填项</li>
+    </ul>
+
+    <h3>常见错误示范</h3>
+    <div class="highlight-box">
+      <strong>❌ 错误示范：</strong><br/>
+      proxies:<br/>
+      - name: 节点1<br/>
+      server: 1.1.1.1  &lt;-- 缩进错误（应该是 &nbsp;&nbsp;server）<br/>
+      port 8388  &lt;-- 冒号后面没有空格<br/>
+      <br/>
+      <strong>✅ 正确示范：</strong><br/>
+      proxies:<br/>
+      &nbsp;- name: 节点1<br/>
+      &nbsp;&nbsp;server: 1.1.1.1<br/>
+      &nbsp;&nbsp;port: 8388
+    </div>
+
     <h2 id="contact-support">看完还是不懂？怎么找客服</h2>
     <p>发给客服之前，把这些信息准备好，可以大幅提高回复效率：</p>
     <ul>
