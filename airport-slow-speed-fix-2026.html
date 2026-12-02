@@ -27,7 +27,14 @@
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
 <link rel="stylesheet" href="index.css?v=3">
 <link rel="icon" type="image/png" href="logo.webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机场速度慢怎么办？从诊断到换节点的完整指南","description":"区分节点拥塞、倍率节点消耗和本地带宽问题，附晚高峰应对策略和节点筛选方法。","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"勇哥博客"},"publisher":{"@type":"Organization","name":"勇哥博客","url":"https://yongjichang.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机场速度慢怎么办？从诊断到换节点的完整指南","description":"区分节点拥塞、倍率节点消耗和本地带宽问题，附晚高峰应对策略和节点筛选方法。","datePublished":"2026-11-30","dateModified":"2026-12-02","author":{"@type":"Organization","name":"勇哥博客"},"publisher":{"@type":"Organization","name":"勇哥博客","url":"https://yongjichang.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"白天速度正常，晚上变慢，这是什么原因？","acceptedAnswer":{"@type":"Answer","text":"这是正常的晚高峰拥塞。机场在 20:00-23:00 高峰期会承载更多用户流量，导致单位带宽下降。可以尝试切换到同地区延迟较低的节点，或在非高峰时段使用。"}},
+{"@type":"Question","name":"为什么有的节点标注 2 倍率或 3 倍率，使用后速度反而快？","acceptedAnswer":{"@type":"Answer","text":"倍率是指流量消耗倍数，不是速度倍数。2 倍率节点意味着 1GB 实际流量会扣 2GB 套餐流量，但速度可能因为用户少而更快。如果你流量充足可以用倍率节点，但要注意流量消耗。"}},
+{"@type":"Question","name":"所有节点速度都慢，说明什么问题？","acceptedAnswer":{"@type":"Answer","text":"可能是以下几种：1. 晚高峰全面拥塞（正常，等待即可）；2. 本地网络问题（检查 WiFi 或运营商）；3. 机场全面故障（联系客服）；4. 客户端配置问题（尝试重启）。先确认其他网络应用速度是否也慢。"}},
+{"@type":"Question","name":"选择 1Gbps 节点和普通节点有区别吗？","acceptedAnswer":{"@type":"Answer","text":"1Gbps 是节点出口带宽，不是你能跑满 1Gbps。实际速度还取决于你的本地带宽、运营商线路质量和节点当前负载。高端节点通常用户少、负载低，所以体验更稳定，但不一定速度最快。"}},
+{"@type":"Question","name":"怎么判断是客户端问题还是机场问题导致的速度慢？","acceptedAnswer":{"@type":"Answer","text":"快速判断方法：1. 换另一个客户端用同一订阅重新测试；2. 换另一个机场的节点对比；3. 关闭代理用直连测试本地网速。如果只有某个客户端慢，是客户端问题；所有方式都慢，是机场或本地网络问题。"}}
+]}</script>
 <style>
 .wiki-hero{padding:86px 0 40px;background:var(--gradient-hero);border-bottom:1px solid var(--border)}
 .wiki-layout{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start;margin-top:40px}
