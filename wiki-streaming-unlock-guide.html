@@ -127,7 +127,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     <span class="tag" style="background:rgba(34,211,160,.15);color:#22d3a0;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;">2026最新</span>
   </div>
   <h1 style="font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:800;margin:0;">流媒体解锁完全指南：原生IP技术原理深度解析</h1>
-  <p style="color:var(--text-secondary);margin-top:14px;max-width:640px;font-size:.95rem;line-height:1.8;">Netflix、Disney+、ChatGPT 如何检测代理？原生IP与广播IP有什么区别？为什么住宅IP更容易解锁？本文深度解析流媒体检测机制。</p>
+  <p style="color:var(--text-secondary);margin-top:14px;max-width:640px;font-size:.95rem;line-height:1.8;">Netflix、Disney+、ChatGPT 如何检测加速？原生IP与广播IP有什么区别？为什么住宅IP更容易解锁？本文深度解析流媒体检测机制。</p>
 </div></div>
 
 <section class="section"><div class="container">
@@ -149,7 +149,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <div class="tip-box" style="background:rgba(99,120,255,.08);border:1px solid rgba(99,120,255,.25);padding:16px 20px;margin-bottom:24px;">
   <div style="font-weight:700;color:var(--accent);margin-bottom:6px;font-size:.9rem;">🤖 核心摘要</div>
-  <div style="font-size:.875rem;color:var(--text-secondary);line-height:1.7;"><strong>流媒体检测三板斧</strong>：1) IP地理位置与ASN归属检测；2) DNS解析结果验证；3) 代理特征识别（WebRTC泄露、时区不匹配）。<strong>解锁关键</strong>：原生IP > 住宅IP > 数据中心IP，机场需要专门优化解锁节点。</div>
+  <div style="font-size:.875rem;color:var(--text-secondary);line-height:1.7;"><strong>流媒体检测三板斧</strong>：1) IP地理位置与ASN归属检测；2) DNS解析结果验证；3) 加速特征识别（WebRTC泄露、时区不匹配）。<strong>解锁关键</strong>：原生IP > 住宅IP > 数据中心IP，机场需要专门优化解锁节点。</div>
 </div>
 
 <div class="guide-step-card" id="basics">
@@ -169,7 +169,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   <h3>常见需要解锁的场景</h3>
   <ul>
     <li><strong>Netflix</strong>：观看特定地区独占内容（如韩剧、美剧）</li>
-    <li><strong>Disney+</strong>：中国大陆无服务，需要代理到其他地区</li>
+    <li><strong>Disney+</strong>：中国大陆无服务，需要加速到其他地区</li>
     <li><strong>HBO Max</strong>：仅部分国家开放</li>
     <li><strong>ChatGPT</strong>：中国大陆、香港等地被屏蔽</li>
     <li><strong>TikTok</strong>：某些地区内容受限</li>
@@ -178,7 +178,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   
   <div class="warn-box">
     <span class="warn-label">⚠️ 注意</span>
-    <span>使用代理观看流媒体可能违反平台服务条款，存在封号风险（实际很少封，但理论上有可能）。</span>
+    <span>使用加速观看流媒体可能违反平台服务条款，存在封号风险（实际很少封，但理论上有可能）。</span>
   </div>
 </div>
 
@@ -195,8 +195,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   
   <p><strong>检测逻辑</strong>：</p>
   <div class="code-block">
-IF IP 属于已知代理服务商（如 DigitalOcean、AWS、Vultr）<br>
-&nbsp;&nbsp;→ 判定为代理，拒绝服务或限制内容<br>
+IF IP 属于已知加速服务商（如 DigitalOcean、AWS、Vultr）<br>
+&nbsp;&nbsp;→ 判定为加速，拒绝服务或限制内容<br>
 IF IP 地理位置与账户注册地不一致<br>
 &nbsp;&nbsp;→ 要求额外验证（如短信验证）
   </div>
@@ -208,12 +208,12 @@ IF IP 地理位置与账户注册地不一致<br>
   <ul>
     <li>你用美国节点访问 Netflix</li>
     <li>Netflix 让你的设备解析 <code>example.nflxvideo.net</code></li>
-    <li>如果返回的是香港的 CDN IP → 判定为代理</li>
+    <li>如果返回的是香港的 CDN IP → 判定为加速</li>
   </ul>
   
   <div class="tip-box">
     <span class="tip-label">💡 解决方法</span>
-    <span>使用 <strong>Fake-IP 模式</strong>或<strong>强制 DNS 劫持</strong>，让所有 DNS 请求都走代理。</span>
+    <span>使用 <strong>Fake-IP 模式</strong>或<strong>强制 DNS 劫持</strong>，让所有 DNS 请求都走加速。</span>
   </div>
   
   <h3>检测方法3：WebRTC IP 泄露</h3>
@@ -222,8 +222,8 @@ IF IP 地理位置与账户注册地不一致<br>
   <p><strong>检测流程</strong>：</p>
   <div class="code-block">
 1. 网站调用 WebRTC API 获取你的本地 IP<br>
-2. 对比代理 IP 和 WebRTC 获取的 IP<br>
-3. 如果不一致 → 判定为使用代理
+2. 对比加速 IP 和 WebRTC 获取的 IP<br>
+3. 如果不一致 → 判定为使用加速
   </div>
   
   <p><strong>防护方法</strong>：</p>
@@ -305,7 +305,7 @@ IF IP 地理位置与账户注册地不一致<br>
     <div class="detect-method">
       <strong>检测严格度</strong>：⭐⭐（较宽松）<br>
       <strong>主要方法</strong>：GPS 定位（移动端）+ IP 检测<br>
-      <strong>解锁难度</strong>：低，大部分代理可用<br>
+      <strong>解锁难度</strong>：低，大部分加速可用<br>
       <strong>封号风险</strong>：低
     </div>
   </div>
@@ -315,7 +315,7 @@ IF IP 地理位置与账户注册地不一致<br>
     <div class="detect-method">
       <strong>检测严格度</strong>：⭐（非常宽松）<br>
       <strong>主要方法</strong>：仅 IP 地理位置<br>
-      <strong>解锁难度</strong>：极低，几乎所有代理可用<br>
+      <strong>解锁难度</strong>：极低，几乎所有加速可用<br>
       <strong>封号风险</strong>：极低
     </div>
   </div>
@@ -406,7 +406,7 @@ IF IP 地理位置与账户注册地不一致<br>
   
   <div class="tip-box">
     <span class="tip-label">💡 为什么住宅IP更好</span>
-    <span>流媒体平台默认信任家庭用户，住宅 IP 的 ASN 归属于普通 ISP，不会被识别为代理。</span>
+    <span>流媒体平台默认信任家庭用户，住宅 IP 的 ASN 归属于普通 ISP，不会被识别为加速。</span>
   </div>
   
   <h3>机场如何获取原生IP？</h3>
@@ -417,7 +417,7 @@ IF IP 地理位置与账户注册地不一致<br>
         <li>例如：在日本租用 NTT、KDDI 的服务器</li>
       </ul>
     </li>
-    <li><strong>方法2：购买住宅代理（Residential Proxy）</strong>
+    <li><strong>方法2：购买住宅加速（Residential Proxy）</strong>
       <ul>
         <li>成本极高，按流量计费</li>
         <li>常见供应商：Bright Data、Smartproxy</li>
@@ -458,7 +458,7 @@ IF IP 地理位置与账户注册地不一致<br>
   <ul>
     <li><strong>IP 类型</strong>：Residential（住宅）/ Hosting（托管）/ Mobile（移动）</li>
     <li><strong>ASN 归属</strong>：是否为知名云服务商（AWS、GCP、Vultr 等）</li>
-    <li><strong>匿名度评分</strong>：分数越高越不像代理</li>
+    <li><strong>匿名度评分</strong>：分数越高越不像加速</li>
   </ul>
   
   <div class="code-block">

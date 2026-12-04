@@ -178,7 +178,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       <tr>
         <td><strong>2.0 时代<br>(2011-2018)</strong></td>
         <td>DPI 深度包检测、主动探测</td>
-        <td>VPN、Shadowsocks、SSH 隧道</td>
+        <td>网络加速、Shadowsocks、SSH 隧道</td>
       </tr>
       <tr>
         <td><strong>3.0 时代<br>(2019-2024)</strong></td>
@@ -216,7 +216,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       • SSH：识别 SSH-2.0 握手字符串<br>
       • Shadowsocks：识别特定的加密头部特征<br><br>
       <strong>步骤3：特征匹配</strong><br>
-      与已知的"翻墙协议特征库"对比，判断是否为代理流量。<br><br>
+      与已知的"跨境加速协议特征库"对比，判断是否为代理流量。<br><br>
       <strong>步骤4：阻断或标记</strong><br>
       • 实时阻断：发送 TCP RST 包，断开连接<br>
       • 延迟阻断：记录 IP，5-10 分钟后封锁<br>
@@ -261,7 +261,7 @@ Client → Server: [直接发送加密数据，无标准握手]<br>
   <h2><span class="step-badge">3</span>主动探测：GFW 的"敲门测试"</h2>
   
   <h3>什么是主动探测？</h3>
-  <p><strong>原理</strong>：当 GFW 怀疑某个 IP:端口 是代理服务器时，会<strong>主动连接</strong>这个端口，尝试握手，验证是否为翻墙协议。</p>
+  <p><strong>原理</strong>：当 GFW 怀疑某个 IP:端口 是代理服务器时，会<strong>主动连接</strong>这个端口，尝试握手，验证是否为跨境加速协议。</p>
   
   <div class="tech-box">
     <div class="tech-title">主动探测流程</div>
@@ -382,13 +382,13 @@ ClientHello 包含的信息：<br>
   <p><strong>步骤1：建立指纹库</strong></p>
   <ul>
     <li>收集常见浏览器的 TLS 指纹（Chrome、Firefox、Safari）</li>
-    <li>收集常见代理工具的 TLS 指纹（Clash、V2Ray、Shadowsocks）</li>
+    <li>收集常见加速工具的 TLS 指纹（Clash、V2Ray、Shadowsocks）</li>
   </ul>
   
   <p><strong>步骤2：实时匹配</strong></p>
   <ul>
     <li>截获 TLS 握手，提取指纹</li>
-    <li>如果指纹匹配"已知代理工具" → 可疑</li>
+    <li>如果指纹匹配"已知加速工具" → 可疑</li>
     <li>如果指纹匹配"浏览器" → 放行</li>
   </ul>
   
@@ -605,7 +605,7 @@ GFW 检测：<br>
     <li>跨协议关联分析（同一用户的多个连接）</li>
   </ul>
   
-  <p><strong>翻墙技术的进化方向</strong>：</p>
+  <p><strong>跨境加速技术的进化方向</strong>：</p>
   <ul>
     <li>更完美的流量伪装（AI 生成的"正常流量"）</li>
     <li>去中心化节点（无固定 IP）</li>

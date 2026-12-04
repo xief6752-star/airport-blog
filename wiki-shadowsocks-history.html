@@ -13,8 +13,8 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shadowsocks发展史：从开源项目到机场时代的演变 - 勇哥博客</title>
-<meta name="description" content="Shadowsocks 从 2012 年诞生到 2026 年的完整发展史：clowwindy 的初心、GFW 的技术对抗、协议的演进分支、机场商业化进程。了解 SS、SSR、SS-libev、Shadowsocks-rust 的区别，以及为什么现在推荐 Trojan 和 VLESS。适合想深入了解翻墙技术历史的用户。">
-<meta name="keywords" content="Shadowsocks历史,clowwindy,SS和SSR区别,翻墙技术发展,代理协议演进,机场发展史">
+<meta name="description" content="Shadowsocks 从 2012 年诞生到 2026 年的完整发展史：clowwindy 的初心、GFW 的技术对抗、协议的演进分支、机场商业化进程。了解 SS、SSR、SS-libev、Shadowsocks-rust 的区别，以及为什么现在推荐 Trojan 和 VLESS。适合想深入了解跨境加速技术历史的用户。">
+<meta name="keywords" content="Shadowsocks历史,clowwindy,SS和SSR区别,跨境加速技术发展,加速协议演进,机场发展史">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yongjichang.com/wiki-shadowsocks-history">
 <meta property="og:type" content="article">
@@ -136,7 +136,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     <span class="tag" style="background:rgba(34,211,160,.15);color:#22d3a0;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;">技术历史</span>
   </div>
   <h1 style="font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:800;margin:0;">Shadowsocks 发展史：从开源项目到机场时代</h1>
-  <p style="color:var(--text-secondary);margin-top:14px;max-width:640px;font-size:.95rem;line-height:1.8;">从 2012 年 clowwindy 的初心到 2026 年的机场商业化，Shadowsocks 如何从一个开源项目演变成整个翻墙生态的基石？本文梳理 14 年技术对抗史。</p>
+  <p style="color:var(--text-secondary);margin-top:14px;max-width:640px;font-size:.95rem;line-height:1.8;">从 2012 年 clowwindy 的初心到 2026 年的机场商业化，Shadowsocks 如何从一个开源项目演变成整个跨境加速生态的基石？本文梳理 14 年技术对抗史。</p>
 </div></div>
 
 <section class="section"><div class="container">
@@ -166,15 +166,15 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   
   <h3>2012年4月：项目诞生</h3>
   <p><strong>创始人</strong>：clowwindy（真名：李启明）</p>
-  <p><strong>初衷</strong>：当时 VPN 和 SSH 隧道容易被 GFW 识别，clowwindy 希望创建一个轻量、难以检测的代理工具。</p>
+  <p><strong>初衷</strong>：当时 网络加速 和 SSH 隧道容易被 GFW 识别，clowwindy 希望创建一个轻量、难以检测的加速工具。</p>
   
   <div class="highlight-box">
-    <strong>设计理念</strong>：Shadowsocks 的核心思想是"看起来像随机数据"——通过加密让流量特征不明显，不像 VPN 那样有明显的握手特征。
+    <strong>设计理念</strong>：Shadowsocks 的核心思想是"看起来像随机数据"——通过加密让流量特征不明显，不像 网络加速 那样有明显的握手特征。
   </div>
   
   <p><strong>技术特点</strong>：</p>
   <ul>
-    <li><strong>SOCKS5 代理</strong>：应用层代理，比 VPN 更灵活</li>
+    <li><strong>SOCKS5 加速</strong>：应用层加速，比 网络加速 更灵活</li>
     <li><strong>对称加密</strong>：早期支持 AES、ChaCha20 等算法</li>
     <li><strong>分离设计</strong>：客户端和服务端分离，易于部署</li>
     <li><strong>开源协议</strong>：GPL-3.0 许可，任何人可以修改和分发</li>
@@ -227,7 +227,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   <div class="timeline-item">
     <div class="timeline-year">2019-2021年</div>
     <div class="timeline-title">机场商业化成熟</div>
-    <div class="timeline-desc">机场服务商大规模出现，Clash、QuantumultX 等客户端普及，"机场"成为主流翻墙方式。</div>
+    <div class="timeline-desc">机场服务商大规模出现，Clash、QuantumultX 等客户端普及，"机场"成为主流跨境加速方式。</div>
   </div>
   
   <div class="timeline-item">
@@ -260,7 +260,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       <tr>
         <td><strong>Shadowsocks（原版）</strong></td>
         <td>clowwindy</td>
-        <td>最简洁，纯加密代理</td>
+        <td>最简洁，纯加密加速</td>
         <td>❌ 2015年停更</td>
       </tr>
       <tr>
@@ -429,7 +429,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   
   <div class="highlight-box">
     <strong>Shadowsocks 的历史地位</strong>：<br>
-    尽管 SS/SSR 已经不是主流，但 Shadowsocks 作为第一个大规模普及的翻墙工具，奠定了整个"机场"生态的基础。它的设计理念（SOCKS5 代理、订阅链接、分离架构）仍在影响着后续协议的设计。
+    尽管 SS/SSR 已经不是主流，但 Shadowsocks 作为第一个大规模普及的跨境加速工具，奠定了整个"机场"生态的基础。它的设计理念（SOCKS5 加速、订阅链接、分离架构）仍在影响着后续协议的设计。
   </div>
   
   <h3>致敬 clowwindy</h3>
