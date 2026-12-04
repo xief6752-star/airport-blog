@@ -7,33 +7,33 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WD0C6M8T40');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>机场显示已连接但打不开网页？5个排查方向（2026）- 勇哥博客</title>
-<meta name="description" content="Clash或Shadowrocket连接成功、状态显示绿灯，但网页打不开或只有部分网站能访问？从系统代理、DNS污染、分流规则误判到防火墙干扰，5个方向逐一排查，附快速测试方法。">
-<meta name="keywords" content="机场已连接打不开网页,机场连上了没网络,系统代理没生效,DNS污染,分流规则错误">
+<meta name="description" content="Clash或Shadowrocket连接成功、状态显示绿灯，但网页打不开或只有部分网站能访问？从系统配置、DNS污染、分流规则误判到防火墙干扰，5个方向逐一排查，附快速测试方法。">
+<meta name="keywords" content="机场已连接打不开网页,机场连上了没网络,系统配置没生效,DNS污染,分流规则错误">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yongjichang.com/airport-connected-no-access-2026">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://yongjichang.com/airport-connected-no-access-2026">
 <meta property="og:title" content="机场显示已连接但打不开网页？5个排查方向（2026）">
-<meta property="og:description" content="Clash或Shadowrocket连接成功但网页打不开？从系统代理、DNS、分流规则到防火墙逐一排查。">
+<meta property="og:description" content="Clash或Shadowrocket连接成功但网页打不开？从系统配置、DNS、分流规则到防火墙逐一排查。">
 <meta property="og:site_name" content="勇哥博客">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://yongjichang.com/logo.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="机场显示已连接但打不开网页？5个排查方向（2026）">
-<meta name="twitter:description" content="Clash或Shadowrocket连接成功但网页打不开？从系统代理、DNS、分流规则到防火墙逐一排查。">
+<meta name="twitter:description" content="Clash或Shadowrocket连接成功但网页打不开？从系统配置、DNS、分流规则到防火墙逐一排查。">
 <meta name="twitter:image" content="https://yongjichang.com/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
 <link rel="stylesheet" href="index.css?v=3">
 <link rel="icon" type="image/png" href="logo.webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机场显示已连接但打不开网页？5个排查方向","description":"从系统代理、DNS污染、分流规则到防火墙逐一排查机场已连接但无法上网的问题。","datePublished":"2026-11-30","dateModified":"2026-12-02","author":{"@type":"Organization","name":"勇哥博客"},"publisher":{"@type":"Organization","name":"勇哥博客","url":"https://yongjichang.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机场显示已连接但打不开网页？5个排查方向","description":"从系统配置、DNS污染、分流规则到防火墙逐一排查机场已连接但无法上网的问题。","datePublished":"2026-11-30","dateModified":"2026-12-02","author":{"@type":"Organization","name":"勇哥博客"},"publisher":{"@type":"Organization","name":"勇哥博客","url":"https://yongjichang.com"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"为什么有时候能打开国内网站，有时候打不开？","acceptedAnswer":{"@type":"Answer","text":"说明分流规则有问题。可能是某些国内域名被错误分类到代理规则中，导致走代理连接反而无法打开。解决：临时关闭规则模式用全局模式测试，或更新客户端的规则库版本。"}},
+{"@type":"Question","name":"为什么有时候能打开国内网站，有时候打不开？","acceptedAnswer":{"@type":"Answer","text":"说明分流规则有问题。可能是某些国内域名被错误分类到代理规则中，导致走代理连接反而无法打开。解决：临时关闭分流模式用全局加速测试，或更新客户端的规则库版本。"}},
 {"@type":"Question","name":"只有某个网站打不开，其他都正常？","acceptedAnswer":{"@type":"Answer","text":"这通常不是机场问题，可能是：1. 该网站在你地区被 GFW 阻止；2. 机场没有对该网站的节点出口优化；3. 该网站本身故障。尝试切换节点或地区测试。"}},
 {"@type":"Question","name":"为什么 YouTube 能打开但 Netflix 打不开？","acceptedAnswer":{"@type":"Answer","text":"说明机场对不同网站的解锁情况不同。Netflix 对代理检测更严格，需要住宅 IP 或特殊节点。查看机场是否有专门的流媒体解锁节点，或切换到 IPLC/IEPL 节点。"}},
-{"@type":"Question","name":"关闭代理后网页能打开，说明问题在哪？","acceptedAnswer":{"@type":"Answer","text":"说明问题在代理配置。可能的原因：1. 系统代理未正确生效；2. 分流规则误判；3. 本地 DNS 被污染。建议逐一排查：先用全局模式、再检查 DNS 设置、最后确认系统代理状态。"}},
-{"@type":"Question","name":"手机和电脑连同一个机场，为什么一个能用一个不能用？","acceptedAnswer":{"@type":"Answer","text":"常见原因：1. 两个设备的系统代理设置不同；2. 设备之间使用了不同的 DNS；3. 手机的防火墙或流量节省模式干扰。先检查两个设备是否都开启了系统代理，再检查 DNS 设置是否一致。"}}
+{"@type":"Question","name":"关闭加速后网页能打开，说明问题在哪？","acceptedAnswer":{"@type":"Answer","text":"说明问题在加速配置。可能的原因：1. 系统配置未正确生效；2. 分流规则误判；3. 本地 DNS 被污染。建议逐一排查：先用全局加速、再检查 DNS 设置、最后确认系统配置状态。"}},
+{"@type":"Question","name":"手机和电脑连同一个机场，为什么一个能用一个不能用？","acceptedAnswer":{"@type":"Answer","text":"常见原因：1. 两个设备的系统配置设置不同；2. 设备之间使用了不同的 DNS；3. 手机的防火墙或流量节省模式干扰。先检查两个设备是否都开启了系统配置，再检查 DNS 设置是否一致。"}}
 ]}</script>
 <style>
 .wiki-hero{padding:86px 0 40px;background:var(--gradient-hero);border-bottom:1px solid var(--border)}
@@ -113,7 +113,7 @@
     <h3>目录</h3>
     <div class="wiki-nav">
       <a href="#connected-what">先确认哪种连上了</a>
-      <a href="#system-proxy">系统代理未生效</a>
+      <a href="#system-proxy">系统配置未生效</a>
       <a href="#dns">DNS污染和泄漏</a>
       <a href="#rules">分流规则误判</a>
       <a href="#firewall">防火墙和杀毒软件</a>
@@ -129,47 +129,47 @@
       <div>在浏览器访问 <strong>google.com</strong>。如果打不开但 <strong>baidu.com</strong> 能打开，大概率是代理没有接管浏览器流量或分流规则问题。如果两个都打不开，问题可能更底层。</div>
     </div>
 
-    <h2 id="system-proxy">排查一：系统代理有没有生效</h2>
-    <p>这是最常见的原因。客户端里节点正常，但系统代理没有开启，或者端口被其他软件占用，浏览器的流量根本没有走代理。</p>
+    <h2 id="system-proxy">排查一：系统配置有没有生效</h2>
+    <p>这是最常见的原因。客户端里节点正常，但系统配置没有开启，或者端口被其他软件占用，浏览器的流量根本没有走代理。</p>
     <div class="check-step">
       <div class="step-title">检查清单</div>
       <ul style="margin:0;padding-left:18px;">
-        <li>客户端的"系统代理"开关是否已经打开</li>
+        <li>客户端的"系统配置"开关是否已经打开</li>
         <li>Windows：设置 → 网络和 Internet → 代理，确认手动代理已开启并指向客户端的端口（常见 7890）</li>
-        <li>Mac：系统设置 → 网络 → 代理，或看 ClashX 菜单里"设置系统代理"是否勾选</li>
-        <li>是否同时开了其他代理工具（Surge、V2RayN 等），互相抢 7890 端口</li>
+        <li>Mac：系统设置 → 网络 → 代理，或看 ClashX 菜单里"设置系统配置"是否勾选</li>
+        <li>是否同时开了其他加速工具（Surge、V2RayN 等），互相抢 7890 端口</li>
       </ul>
     </div>
     <div class="warn-box">
       <span class="warn-label">⚠️ 常见坑</span>
-      <div>上一次异常退出客户端后，系统代理设置可能残留指向一个已经关闭的端口，导致所有网页都打不开。此时关掉系统代理再重开客户端即可恢复。</div>
+      <div>上一次异常退出客户端后，系统配置设置可能残留指向一个已经关闭的端口，导致所有网页都打不开。此时关掉系统配置再重开客户端即可恢复。</div>
     </div>
 
     <h2 id="dns">排查二：DNS 污染和 DNS 泄漏</h2>
-    <p>系统代理生效了，但域名解析还是用了本地运营商的 DNS，被污染的域名解析到错误 IP，网页照样打不开。</p>
+    <p>系统配置生效了，但域名解析还是用了本地运营商的 DNS，被污染的域名解析到错误 IP，网页照样打不开。</p>
     <p>表现特征：QQ、微信能用（直连不走域名解析问题），但浏览器打不开 Google；或者打开网页显示证书错误。</p>
     <p><strong>解决方法：</strong>在 Clash 配置里确认 DNS 设置启用了远端解析（fake-ip 模式或 nameserver 指向 1.1.1.1、8.8.8.8 等），而不是用系统默认 DNS。Shadowrocket 用户可以在设置里开启"DNS 覆盖"。</p>
 
     <h2 id="rules">排查三：分流规则误判</h2>
-    <p>规则模式（Rule）下，客户端会按规则决定每个请求走代理还是直连。如果规则太旧或匹配错误，你想访问的网站可能被误判成"直连"，在国内网络环境下自然打不开。</p>
-    <p><strong>快速验证：</strong>把客户端切换到<strong>全局模式（Global）</strong>，让所有流量都走代理。如果网页立刻能打开，说明就是分流规则的问题。</p>
+    <p>分流模式（Rule）下，客户端会按规则决定每个请求走代理还是直连。如果规则太旧或匹配错误，你想访问的网站可能被误判成"直连"，在国内网络环境下自然打不开。</p>
+    <p><strong>快速验证：</strong>把客户端切换到<strong>全局加速（Global）</strong>，让所有流量都走代理。如果网页立刻能打开，说明就是分流规则的问题。</p>
     <p><strong>长期解决：</strong>更新到机场提供的最新配置，或在客户端里为特定域名手动添加规则（如 DOMAIN-SUFFIX,google.com,代理组）。</p>
     <div class="tip-box">
       <span class="tip-label">💡 提示</span>
-      <div>测完记得切回规则模式。长期用全局模式会让国内流量也走代理，浪费流量且国内网站变慢。</div>
+      <div>测完记得切回分流模式。长期用全局加速会让国内流量也走代理，浪费流量且国内网站变慢。</div>
     </div>
 
     <h2 id="firewall">排查四：防火墙和杀毒软件干扰</h2>
     <p>Windows 上的防火墙或第三方安全软件可能拦截代理客户端的出站连接，导致客户端显示连上了但流量被拦截。</p>
-    <p><strong>检查方法：</strong>临时关闭 Windows Defender 防火墙或第三方杀毒软件的网络防护，测试网页是否能打开。如果关掉后正常，就要在防火墙里把客户端（Clash、Shadowrocket、sing-box）加入白名单。</p>
+    <p><strong>检查方法：</strong>临时关闭 Windows Defender 防火墙或第三方杀毒软件的网络防护，测试网页是否能打开。如果关掉后正常，就要在防火墙里把客户端（网络加速客户端）加入白名单。</p>
 
     <h2 id="quick-test">排查五：临时测试方法验证链路</h2>
     <p>上面4个方向都查过还是不行？可以用这个方法快速定位问题层：</p>
     <ol>
       <li><strong>先测国内网站：</strong>访问 baidu.com，如果也打不开，问题在系统网络层，代理之外的问题。</li>
-      <li><strong>切全局模式：</strong>把客户端改为全局（Global），访问 google.com。如果能打开，是分流规则问题。</li>
+      <li><strong>切全局加速：</strong>把客户端改为全局（Global），访问 google.com。如果能打开，是分流规则问题。</li>
       <li><strong>换个节点：</strong>换到同地区的不同节点。如果某些节点能用，说明那几个节点IP有问题。</li>
-      <li><strong>重启设备：</strong>完整重启电脑或手机，再测一次。系统代理残留状态在重启后会清除。</li>
+      <li><strong>重启设备：</strong>完整重启电脑或手机，再测一次。系统配置残留状态在重启后会清除。</li>
     </ol>
     <div class="tip-box">
       <span class="tip-label">💡 还是不行？</span>

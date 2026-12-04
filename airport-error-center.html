@@ -31,7 +31,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"机场节点全部超时怎么办？","acceptedAnswer":{"@type":"Answer","text":"先判断是单节点还是全局超时。全局超时一般是客户端问题或线路故障，可以先重启客户端、切换另一个地区的节点测试，再确认是否需要联系机场客服。"}},
 {"@type":"Question","name":"机场订阅更新失败返回403是什么意思？","acceptedAnswer":{"@type":"Answer","text":"403表示权限拒绝，通常是账号过期、流量耗尽或订阅链接已被重置。需要登录机场后台检查账户状态，并重新获取订阅链接。"}},
-{"@type":"Question","name":"机场显示已连接但网页打不开怎么解决？","acceptedAnswer":{"@type":"Answer","text":"常见原因有系统代理未生效、DNS污染、分流规则误判三种。先确认系统代理已开启，再尝试切换到全局模式测试，可以排除大部分分流问题。"}},
+{"@type":"Question","name":"机场显示已连接但网页打不开怎么解决？","acceptedAnswer":{"@type":"Answer","text":"常见原因有系统配置未生效、DNS污染、分流规则误判三种。先确认系统配置已开启，再尝试切换到全局模式测试，可以排除大部分分流问题。"}},
 {"@type":"Question","name":"机场返回429限流是怎么回事？","acceptedAnswer":{"@type":"Answer","text":"429 Too Many Requests表示请求频率超过限制，最常见原因是同账号设备数量超出套餐限制，或短时间内反复更新订阅。建议检查设备数，并等待一段时间后再重试。"}},
 {"@type":"Question","name":"机场速度慢如何改善？","acceptedAnswer":{"@type":"Answer","text":"先确认慢的时间段是否是晚高峰（20:00-23:00），如果是则属于正常拥塞。可以切换到同地区延迟较低的节点，或选择标注带宽更大的节点。避免在高峰期使用倍率节点。"}}
 ]}
@@ -158,7 +158,7 @@
     <a href="airport-connected-no-access-2026.html" class="error-card">
       <div class="error-card-icon">🌐</div>
       <div class="error-card-title">已连接但打不开网页</div>
-      <div class="error-card-desc">客户端绿灯、延迟测试正常，但浏览器怎么都打不开网页？从系统代理到 DNS 逐一排查。</div>
+      <div class="error-card-desc">客户端状态正常、延迟测试正常，但浏览器怎么都打不开网页？从系统配置到 DNS 逐一排查。</div>
       <div class="error-card-tag">→ 5个排查方向</div>
     </a>
     <a href="airport-account-banned-2026.html" class="error-card">
@@ -176,7 +176,7 @@
     <a href="airport-client-errors-2026.html" class="error-card">
       <div class="error-card-icon">🛠</div>
       <div class="error-card-title">客户端报错大全</div>
-      <div class="error-card-desc">Clash、Shadowrocket、sing-box 弹出英文报错看不懂？按客户端分类整理常见错误及解法。</div>
+      <div class="error-card-desc">网络加速客户端弹出英文报错看不懂？按客户端分类整理常见错误及解法。</div>
       <div class="error-card-tag">→ 查错误代码含义</div>
     </a>
   </div>

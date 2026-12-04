@@ -33,7 +33,7 @@
 {"@type":"Question","name":"为什么有的节点标注 2 倍率或 3 倍率，使用后速度反而快？","acceptedAnswer":{"@type":"Answer","text":"倍率是指流量消耗倍数，不是速度倍数。2 倍率节点意味着 1GB 实际流量会扣 2GB 套餐流量，但速度可能因为用户少而更快。如果你流量充足可以用倍率节点，但要注意流量消耗。"}},
 {"@type":"Question","name":"所有节点速度都慢，说明什么问题？","acceptedAnswer":{"@type":"Answer","text":"可能是以下几种：1. 晚高峰全面拥塞（正常，等待即可）；2. 本地网络问题（检查 WiFi 或运营商）；3. 机场全面故障（联系客服）；4. 客户端配置问题（尝试重启）。先确认其他网络应用速度是否也慢。"}},
 {"@type":"Question","name":"选择 1Gbps 节点和普通节点有区别吗？","acceptedAnswer":{"@type":"Answer","text":"1Gbps 是节点出口带宽，不是你能跑满 1Gbps。实际速度还取决于你的本地带宽、运营商线路质量和节点当前负载。高端节点通常用户少、负载低，所以体验更稳定，但不一定速度最快。"}},
-{"@type":"Question","name":"怎么判断是客户端问题还是机场问题导致的速度慢？","acceptedAnswer":{"@type":"Answer","text":"快速判断方法：1. 换另一个客户端用同一订阅重新测试；2. 换另一个机场的节点对比；3. 关闭代理用直连测试本地网速。如果只有某个客户端慢，是客户端问题；所有方式都慢，是机场或本地网络问题。"}}
+{"@type":"Question","name":"怎么判断是客户端问题还是机场问题导致的速度慢？","acceptedAnswer":{"@type":"Answer","text":"快速判断方法：1. 换另一个客户端用同一订阅重新测试；2. 换另一个机场的节点对比；3. 关闭加速服务用直连测试本地网速。如果只有某个客户端慢，是客户端问题；所有方式都慢，是机场或本地网络问题。"}}
 ]}</script>
 <style>
 .wiki-hero{padding:86px 0 40px;background:var(--gradient-hero);border-bottom:1px solid var(--border)}
@@ -176,14 +176,14 @@
     <h2 id="node-select">如何筛选快节点</h2>
     <p>不要靠感觉选节点，用数据说话：</p>
     <ol>
-      <li><strong>先测延迟：</strong>在客户端里对所有节点做一次延迟测试（Clash 点"速度测试"或"延迟测试"），筛选延迟低于 150ms 的节点</li>
+      <li><strong>先测延迟：</strong>在网络加速客户端里对所有节点做一次延迟测试，筛选延迟低于 150ms 的节点</li>
       <li><strong>再测速度：</strong>用 fast.com 或 speedtest.net，每次连不同节点各测一次，记录下载速度</li>
       <li><strong>记录时间：</strong>分别在下午（非高峰）和晚上（高峰）各测一组，找出"高峰期也稳定"的节点</li>
       <li><strong>查节点标注：</strong>找标注为"专线"、"低倍率（1x）"、"不限速"的节点，这类节点通常更适合日常使用</li>
     </ol>
     <div class="tip-box">
       <span class="tip-label">💡 推荐工具</span>
-      <div>Clash Verge 内置的测速功能可以批量测试延迟。iOS 上可以用 Shadowrocket 的"测速"功能。更详细的测速方法见<a href="wiki-speed-test-methods.html" style="color:var(--accent)">机场测速科学方法</a>。</div>
+      <div>主流网络加速客户端都内置了测速功能。更详细的测速方法见<a href="wiki-speed-test-methods.html" style="color:var(--accent)">机场测速科学方法</a>。</div>
     </div>
 
     <h2 id="long-term">长期改善建议</h2>
@@ -202,7 +202,7 @@
         <a href="airport-subscription-failed-2026.html">📡 订阅更新失败/403/404 怎么解决</a>
         <a href="airport-connected-no-access-2026.html">🌐 已连接但打不开网页的排查方法</a>
         <a href="airport-account-banned-2026.html">🚫 账号被封或429限流怎么处理</a>
-        <a href="airport-client-errors-2026.html">🛠 Clash/Shadowrocket/sing-box报错大全</a>
+        <a href="airport-client-errors-2026.html">🛠 网络加速客户端报错大全</a>
       </div>
     </div>
 

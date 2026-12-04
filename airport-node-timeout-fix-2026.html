@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" href="logo.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机场节点全部超时怎么办？分步排查指南","description":"按本地网络、客户端配置、线路故障逐层排查机场节点超时问题。","datePublished":"2026-11-30","dateModified":"2026-12-02","author":{"@type":"Organization","name":"勇哥博客"},"publisher":{"@type":"Organization","name":"勇哥博客","url":"https://yongjichang.com"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"为什么重启客户端后超时问题就解决了？","acceptedAnswer":{"@type":"Answer","text":"客户端运行久了会积累临时状态、缓存错误、系统代理残留配置等。重启可以清空所有临时状态，恢复初始化连接。建议每使用一周后重启一次客户端。"}},
+{"@type":"Question","name":"为什么重启客户端后超时问题就解决了？","acceptedAnswer":{"@type":"Answer","text":"客户端运行久了会积累临时状态、缓存错误、系统配置残留等。重启可以清空所有临时状态，恢复初始化连接。建议每使用一周后重启一次客户端。"}},
 {"@type":"Question","name":"晚上8-11点超时，白天正常，这是什么原因？","acceptedAnswer":{"@type":"Answer","text":"这通常是晚高峰线路拥塞的表现。可以尝试切换同地区的不同节点，或选择非高峰时段使用。如果所有地区都超时，说明可能是机场全面故障，联系客服确认。"}},
 {"@type":"Question","name":"只有某个地区的节点超时，其他地区正常，怎么办？","acceptedAnswer":{"@type":"Answer","text":"说明那个地区的线路有问题。可能是该地区线路维护、IP被大规模封禁或集中拥塞。暂时切换到其他地区使用，并关注机场公告。如果持续超过 24 小时，可以联系客服询问。"}},
 {"@type":"Question","name":"按照排查步骤做了还是全部超时，怎么办？","acceptedAnswer":{"@type":"Answer","text":"说明问题可能在机场侧。先检查机场官网和面板是否能打开。如果能打开，说明服务器正常但线路故障，联系客服；如果官网也打不开，可能是机场服务器故障，等待服务恢复。可以在 Telegram 频道或社交媒体查看机场最新公告。"}},
@@ -127,7 +127,7 @@
   <div class="article-body">
 
     <h2 id="what-is-timeout">节点超时是什么</h2>
-    <p>在 Clash、Shadowrocket 等客户端里对节点做延迟测试，正常节点会在几百毫秒内返回结果。如果一个节点在设定时间内（通常 5 秒）没有任何回应，客户端就会标记为"超时"（timeout）。</p>
+    <p>在网络加速客户端里对节点做延迟测试，正常节点会在几百毫秒内返回结果。如果一个节点在设定时间内（通常 5 秒）没有任何回应，客户端就会标记为"超时"（timeout）。</p>
     <p>超时只说明一件事：<strong>你的设备到这个节点入口的链路没有回应</strong>。但"没有回应"的原因可能在你这边、在机场那边，也可能在中间链路上。所以排查的目标不是"修复超时"，而是找出断在哪一层。</p>
 
     <div class="tip-box">
@@ -163,7 +163,7 @@
     <p>如果日本节点全超时，换香港或新加坡节点测一下。如果另一个地区能连上，说明日本线路有问题，不是全局故障。如果所有地区都超时，继续第五步。</p>
 
     <h3>第五步：确认机场是否全面故障</h3>
-    <p>用浏览器（不开代理）直接访问机场官网或面板。如果官网和面板都能打开但节点全超时，大概率是线路或配置发布问题，可以联系客服。如果官网连面板都打不开，可能是机场服务器故障，等待并关注机场的 Telegram 群公告。</p>
+    <p>用浏览器（不开启加速服务）直接访问机场官网或面板。如果官网和面板都能打开但节点全超时，大概率是线路或配置发布问题，可以联系客服。如果官网连面板都打不开，可能是机场服务器故障，等待并关注机场的 Telegram 群公告。</p>
 
     <h2 id="airport-side">这些特征说明是机场侧故障</h2>
     <ul>
@@ -199,7 +199,7 @@
         <a href="airport-connected-no-access-2026.html">🌐 已连接但打不开网页的排查方法</a>
         <a href="airport-account-banned-2026.html">🚫 账号被封或429限流怎么处理</a>
         <a href="airport-slow-speed-fix-2026.html">⚡ 机场速度慢的完整诊断指南</a>
-        <a href="airport-client-errors-2026.html">🛠 Clash/Shadowrocket/sing-box报错大全</a>
+        <a href="airport-client-errors-2026.html">🛠 网络加速客户端报错大全</a>
         <a href="airport-connection-troubleshooting-2026.html">📋 机场连接故障通用排查清单</a>
       </div>
     </div>
