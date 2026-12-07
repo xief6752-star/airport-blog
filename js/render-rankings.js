@@ -99,11 +99,11 @@ function getTagsForAirport(airportId) {
       { text: '不限时流量', class: 'tag-purple' },
       { text: '三网优化', class: 'tag-orange' }
     ],
-    jiuyun: [
-      { text: '海外中转', class: 'tag-blue' },
-      { text: 'Netflix', class: 'tag-green' },
+    lumo: [
+      { text: '动态倍率', class: 'tag-blue' },
+      { text: '三网精品', class: 'tag-green' },
       { text: 'ChatGPT', class: 'tag-green' },
-      { text: '超低价', class: 'tag-orange' }
+      { text: '免费试用', class: 'tag-orange' }
     ]
   };
 
@@ -144,10 +144,10 @@ function getStatsForAirport(airportId) {
       { value: '780+', label: '实测Mbps' },
       { value: '三网优化', label: '线路特征' }
     ],
-    jiuyun: [
-      { value: '28ms', label: '平均延迟', color: '#22d3a0' },
-      { value: '280+', label: '晚高峰Mbps' },
-      { value: '待观察', label: '长期稳定性' }
+    lumo: [
+      { value: '0.6x', label: '平峰倍率', color: '#22d3a0' },
+      { value: 'Gomami', label: '三网精品' },
+      { value: '40+', label: '节点总数' }
     ]
   };
 
