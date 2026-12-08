@@ -1,0 +1,26 @@
+# 301 重定向配置 - 从旧域名重定向到新域名 yongjichang.co
+
+[[redirects]]
+  from = "https://yongjichang.com/*"
+  to = "https://yongjichang.co/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://*.yongjichang.com/*"
+  to = "https://yongjichang.co/:splat"
+  status = 301
+  force = true
+
+# 旧域名别名重定向（如果存在）
+[[redirects]]
+  from = "https://yongjichang.net/*"
+  to = "https://yongjichang.co/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://*.yongjichang.net/*"
+  to = "https://yongjichang.co/:splat"
+  status = 301
+  force = true

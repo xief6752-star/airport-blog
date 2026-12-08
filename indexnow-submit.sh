@@ -4,7 +4,7 @@
 # 使用方法：bash indexnow-submit.sh
 
 # 配置
-HOST="yongjichang.com"
+HOST="yongjichang.co"
 KEY="30d99b2fcc4c41d49a3904f88b315cba"  # 正确的 IndexNow key
 KEY_LOCATION="https://${HOST}/${KEY}.txt"
 
