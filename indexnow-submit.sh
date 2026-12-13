@@ -4,13 +4,19 @@
 # 使用方法：bash indexnow-submit.sh
 
 # 配置
-HOST="yongjichang.com"
-KEY="e3f8c9a1b2d4e5f6a7b8c9d0e1f2a3b4"  # 请替换为你的 IndexNow key
+HOST="yongjichang.co"
+KEY="30d99b2fcc4c41d49a3904f88b315cba"  # 正确的 IndexNow key
 KEY_LOCATION="https://${HOST}/${KEY}.txt"
 
 # 要提交的 URL 列表
 URLS=(
-  "https://${HOST}/rankings"
+  "https://${HOST}/airport-error-center"
+  "https://${HOST}/airport-node-timeout-fix-2026"
+  "https://${HOST}/airport-subscription-failed-2026"
+  "https://${HOST}/airport-connected-no-access-2026"
+  "https://${HOST}/airport-account-banned-2026"
+  "https://${HOST}/airport-slow-speed-fix-2026"
+  "https://${HOST}/airport-client-errors-2026"
   "https://${HOST}/"
 )
 
