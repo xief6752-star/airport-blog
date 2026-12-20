@@ -11,7 +11,7 @@ const TOP_6_POOL = [
   { id: 'shunyun', name: '瞬云', icon: '⚡', price: '¥16/月起', score: 9.0, desc: 'IEPL专线·套餐灵活·年付实惠', tags: ['budget'], badge: '正常运行', gradient: 'linear-gradient(135deg,#4facfe,#00f2fe)' },
   { id: 'jisuyun', name: '极速Cloud', icon: '⚡', price: '¥30/月起', score: 8.9, desc: '三网CN2GIA精品·VLess协议', tags: ['premium', 'speed'], badge: '正常运行', gradient: 'linear-gradient(135deg,#c2410c,#ea580c)' },
   { id: 'huanyuyun', name: '寰宇云', icon: '🌏', price: '¥28/月起', score: 8.8, desc: 'IPLC专线·不限时套餐', tags: ['iepl', 'budget'], badge: '新测评', gradient: 'linear-gradient(135deg,#667eea,#764ba2)' },
-  { id: 'lumo', name: 'Lumo', icon: '💎', price: '¥29/月起', score: 8.7, desc: '动态倍率·三网精品·平峰省流40%', tags: ['iepl', 'premium', 'stream', 'budget'], badge: '2026新站', gradient: 'linear-gradient(135deg,#10b981,#06b6d4)' }
+  { id: 'yunjing', name: '云镜机场', icon: '🚀', price: '¥18/月起', score: 8.7, desc: 'GoMami三网精品·分时倍率·anytls协议', tags: ['iepl', 'premium', 'stream', 'budget'], badge: 'GoMami精品', gradient: 'linear-gradient(135deg,#0ea5e9,#6366f1)' }
 ];
 
 /**

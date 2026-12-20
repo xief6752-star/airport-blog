@@ -104,6 +104,12 @@ function getTagsForAirport(airportId) {
       { text: '三网精品', class: 'tag-green' },
       { text: 'ChatGPT', class: 'tag-green' },
       { text: '免费试用', class: 'tag-orange' }
+    ],
+    yunjing: [
+      { text: 'GoMami精品', class: 'tag-blue' },
+      { text: '分时倍率', class: 'tag-orange' },
+      { text: 'ChatGPT', class: 'tag-green' },
+      { text: 'anytls协议', class: 'tag-purple' }
     ]
   };
 
@@ -148,6 +154,11 @@ function getStatsForAirport(airportId) {
       { value: '0.6x', label: '平峰倍率', color: '#22d3a0' },
       { value: 'Gomami', label: '三网精品' },
       { value: '40+', label: '节点总数' }
+    ],
+    yunjing: [
+      { value: '0.8x', label: '闲时倍率', color: '#22d3a0' },
+      { value: '1000M', label: '速率上限' },
+      { value: '5地区', label: '节点覆盖' }
     ]
   };
 
