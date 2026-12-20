@@ -1,7 +1,7 @@
 // IndexNow — 页面访问时自动提交当前URL到 Bing/IndexNow
 (function () {
   var KEY = '30d99b2fcc4c41d49a3904f88b315cba';
-  var HOST = 'yongjichang.com';
+  var HOST = 'yongjichang.co';
 
   // 只在真实站点上运行，本地开发跳过
   if (location.hostname !== HOST) return;
