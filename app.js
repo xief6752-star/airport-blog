@@ -79,7 +79,7 @@ const affLinks = {
   jielianyun: 'https://ydto01.jlyvipaff.com#/?code=3Fwf3Y91',
   guangnianti: 'https://rumors.gntaff.com/#/?code=Mclks3w5',
   lumo: 'https://lumo.52kok.cn/sign-up/?code=sbEOqdwH',
-  yunjing: 'https://invite.yunjingvip.com/#/register?code=1aZQCuJF',
+  yunjing: 'https://invite.yunjingvip.com/#/register?code=lDKcSdom',
   xiaomingcloud: 'https://yg.xiaomingtg.com'
 };
 function goAff(name) {
